@@ -144,6 +144,11 @@
 		},
 		{ label: 'Appearance', href: '/appearance', keywords: ['theme', 'palette', 'editor palette'] },
 		{
+			label: 'Admin Panel',
+			href: '/admin',
+			keywords: ['admin', 'rbac', 'users', 'roles', 'policies', 'audit log', 'system health']
+		},
+		{
 			label: 'Sign-in demo — local fictional',
 			href: '/sign-in',
 			keywords: ['local', 'demo', 'fictional', 'not a real sign-in', 'invented accounts']

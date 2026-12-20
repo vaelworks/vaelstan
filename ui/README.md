@@ -4,7 +4,9 @@ First web slice of the reference app: a searchable sample workspace with
 editable files and live theme switching, built with SvelteKit as separate
 reloadable views — Workspace (`/`), Logs (`/logs`), Diagnostics
 (`/diagnostics`), Chat (`/chat`), Components (the searchable index at
-`/components` plus its demo pages), Appearance (`/appearance`), and the
+`/components` plus its demo pages), Appearance (`/appearance`), the
+Admin Panel (`/admin`, a labelled local demo — see
+[Admin Panel](#admin-panel-local-demo-only) below), and the
 catalogue-linked Sign-in demo (`/sign-in`) — linked
 from a collapsible left navigation rail (a navigation sheet on narrow
 screens). Editor saves
@@ -75,7 +77,8 @@ Static hosting needs an SPA fallback so direct loads and reloads of
 `/logs`, `/diagnostics`, `/chat`, `/sign-in`, `/components`,
 `/components/forms`, `/components/lists`, `/components/ai`,
 `/components/inputs`, `/components/validation`, `/components/feedback`,
-`/components/navigation`, `/components/charts`, `/components/calendar`, and
+`/components/navigation`, `/components/charts`, `/components/calendar`,
+`/admin`, and
 `/appearance` reach the app (the
 build also prerenders each route to a `.html` file). Missing asset files
 and `/api/*` must stay plain 404s, never the HTML shell. The nginx
@@ -763,6 +766,40 @@ Integration: the route is wired into the shell — primary rail and
 mobile sheet nav entries, the top-bar location label, and a command
 palette route — with the title “Dashboard — Vaelstan”. Public
 the surface stays browser-local and labelled as such.
+
+### Admin Panel (local demo only)
+
+The shipped `/admin` route (“Admin Panel — Vaelstan”) is the admin side
+of the user-facing/admin usage split: the everyday surfaces stay under
+Editor, Logs, Diagnostics, Chat, Dashboard, Components, Layouts, and
+Appearance, while demo administration lives here. It is a labelled
+**local demo only** — there is no real authentication and no server
+authorization, nothing is sent to a server, and reaching it grants no
+permissions anywhere else. Four tabs, all over browser-local state
+under the dedicated key `vaelstan:admin:v1` (`src/lib/admin.ts`):
+
+- **Overview & System Health**: operational summary cards (total/active
+  users, administrators, audit entries) and a service health table
+  (Theme Registry, Server API, Local Store, Diagnostics Dock) with
+  status badges and quick links to `/logs` and `/diagnostics`.
+- **Users & Roles (RBAC)**: a searchable/filterable demo user table
+  (name, email, role Admin/Operator/Member/Viewer, status
+  Active/Suspended) with inline role changes, a status switch, and an
+  **Invite user** dialog that adds a user to local state only.
+- **Policies & Defaults**: editable demo defaults (default theme ID,
+  default density comfortable/compact, allow expressive themes, session
+  timeout minutes, audit retention days) with **Save policies** and
+  **Reset to defaults**, both persisted in `localStorage`.
+- **Audit Log**: a searchable/filterable chronological log (timestamp,
+  actor, action, target, outcome) that automatically records every user
+  invite, role change, status toggle, and policy update or reset.
+
+Integration mirrors the Dashboard route: primary rail and mobile sheet
+nav entries (“Admin”), the top-bar location label “Admin Panel”, the
+`admin` view outcome in the local activity log, and a command palette
+route (“Admin Panel”, findable as admin/RBAC/users/roles/policies/audit
+log). All controls are the shared shadcn-svelte primitives over
+`--vael-*` tokens with straight 0px borders.
 
 ## Themes and components
 

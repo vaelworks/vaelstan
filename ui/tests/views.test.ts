@@ -343,7 +343,8 @@ describe('static-mode views', () => {
 			'/dashboard',
 			'/components',
 			'/layouts/overview',
-			'/appearance'
+			'/appearance',
+			'/admin'
 		]);
 	});
 

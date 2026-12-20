@@ -1047,7 +1047,8 @@ describe('sample workspace page', () => {
 			'/dashboard',
 			'/components',
 			'/layouts/overview',
-			'/appearance'
+			'/appearance',
+			'/admin'
 		]);
 		expect(links.map((link) => link.textContent?.trim())).toEqual([
 			'Editor',
@@ -1057,7 +1058,8 @@ describe('sample workspace page', () => {
 			'Dashboard',
 			'Components',
 			'Layouts',
-			'Appearance'
+			'Appearance',
+			'Admin'
 		]);
 		expect(links[0].getAttribute('aria-current')).toBe('page');
 		expect(links[1].getAttribute('aria-current')).toBeNull();

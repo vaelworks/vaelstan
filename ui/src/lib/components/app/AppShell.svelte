@@ -81,6 +81,7 @@
 		Search,
 		Settings,
 		Shapes,
+		ShieldCheck,
 		X
 	} from '@lucide/svelte';
 	import { onMount, setContext, tick } from 'svelte';
@@ -280,6 +281,7 @@
 	const isComponents = $derived(pathname === '/components' || pathname.startsWith('/components/'));
 	const isLayouts = $derived(pathname.startsWith('/layouts'));
 	const isDashboard = $derived(pathname === '/dashboard');
+	const isAdmin = $derived(pathname === '/admin');
 
 	/** Human label for the current location, shown in the top bar. */
 	const locationLabel = $derived(
@@ -297,11 +299,13 @@
 								? 'Appearance'
 								: pathname === '/sign-in'
 									? 'Sign in'
-									: isComponents
-										? 'Components'
-										: isLayouts
-											? 'Layouts'
-											: 'Vaelstan'
+									: isAdmin
+										? 'Admin Panel'
+										: isComponents
+											? 'Components'
+											: isLayouts
+												? 'Layouts'
+												: 'Vaelstan'
 	);
 
 	/** Layouts view switcher shown at the top of the centre column. */
@@ -345,6 +349,12 @@
 			label: 'Appearance',
 			icon: Palette,
 			active: pathname === '/appearance'
+		},
+		{
+			href: '/admin',
+			label: 'Admin',
+			icon: ShieldCheck,
+			active: isAdmin
 		}
 	]);
 
@@ -462,11 +472,13 @@
 							? 'chat'
 							: current === '/appearance'
 								? 'appearance'
-								: current.startsWith('/components')
-									? 'components'
-									: current.startsWith('/layouts')
-										? 'layouts'
-										: undefined;
+								: current === '/admin'
+									? 'admin'
+									: current.startsWith('/components')
+										? 'components'
+										: current.startsWith('/layouts')
+											? 'layouts'
+											: undefined;
 		if (outcome !== undefined) activity.record('view.opened', outcome);
 	});
 
@@ -1139,6 +1151,17 @@
 					>
 						<Palette />
 						Appearance
+					</Button>
+					<Button
+						variant={isAdmin ? 'secondary' : 'ghost'}
+						size="sm"
+						href="/admin"
+						class="h-11 min-h-11 justify-start px-3"
+						aria-current={isAdmin ? 'page' : undefined}
+						onclick={() => (navSheetOpen = false)}
+					>
+						<ShieldCheck />
+						Admin
 					</Button>
 					<p class="px-3 pt-2 text-xs text-muted-foreground">
 						{mode === 'server'
