@@ -150,7 +150,7 @@
 			data-tree-row-path={file.path}
 			aria-current={current ? 'true' : undefined}
 			aria-label={file.dirty ? `${file.path}, unsaved changes` : file.path}
-			class="h-auto w-full justify-start gap-2 rounded-md px-2 py-1.5 text-left font-mono text-[13px] leading-5 font-normal outline-none hover:bg-[var(--vael-bg-surface)] focus-visible:ring-2 focus-visible:ring-ring [@media(pointer:coarse)]:min-h-11 {current
+			class="h-auto w-full justify-start gap-2 rounded-none px-2 py-1.5 text-left font-mono text-[13px] leading-5 font-normal outline-none hover:bg-[var(--vael-bg-surface)] focus-visible:ring-2 focus-visible:ring-ring [@media(pointer:coarse)]:min-h-11 {current
 				? 'bg-accent text-accent-foreground'
 				: 'text-foreground'}"
 			onclick={() => onActivateFile(file.path)}
@@ -158,7 +158,7 @@
 			<span
 				aria-hidden="true"
 				data-vael-current-marker={current ? 'true' : undefined}
-				class="my-0.5 w-[3px] shrink-0 self-stretch rounded-full {current
+				class="my-0.5 w-[3px] shrink-0 self-stretch rounded-none {current
 					? 'bg-[var(--vael-accent-text)]'
 					: 'bg-transparent'}"
 			></span>
@@ -191,7 +191,7 @@
 							data-tree-row-kind="folder"
 							data-tree-row-path={subfolder.path}
 							aria-label={`${subfolder.path} folder`}
-							class="h-auto w-full justify-start gap-1.5 rounded-md px-1 py-1.5 text-left font-mono text-[13px] leading-5 font-normal outline-none hover:bg-[var(--vael-bg-surface)] focus-visible:ring-2 focus-visible:ring-ring [@media(pointer:coarse)]:min-h-11"
+							class="h-auto w-full justify-start gap-1.5 rounded-none px-1 py-1.5 text-left font-mono text-[13px] leading-5 font-normal outline-none hover:bg-[var(--vael-bg-surface)] focus-visible:ring-2 focus-visible:ring-ring [@media(pointer:coarse)]:min-h-11"
 						>
 							{#if isExpanded}
 								<ChevronDown aria-hidden="true" class="size-4 shrink-0 text-muted-foreground" />

@@ -56,7 +56,7 @@ html[data-vael-theme='white-christmas']
 		[data-vael-part='view-panel']
 	) {
 	border: 1px solid var(--vael-border-default);
-	border-radius: 10px;
+	border-radius: 0px;
 	background: var(--vael-bg-surface);
 }
 html[data-vael-theme='white-christmas'] [data-vael-part='navigator-panel'] {
@@ -81,7 +81,7 @@ html[data-vael-theme='white-christmas']
 		[data-slot='popover-content']
 	) {
 	border: 1px solid var(--vael-border-default);
-	border-radius: 12px;
+	border-radius: 0px;
 }
 
 html[data-vael-theme='white-christmas']

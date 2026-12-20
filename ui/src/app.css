@@ -115,9 +115,17 @@
 	--radius-md: var(--vael-radius-md);
 	--radius-lg: var(--vael-radius-lg);
 	--radius-xl: var(--vael-radius-lg);
+	--radius-2xl: var(--vael-radius-lg);
+	--radius-3xl: var(--vael-radius-lg);
+	--radius-4xl: var(--vael-radius-lg);
 }
 
 @layer base {
+	:root {
+		/* Straight borders everywhere: shadcn calc(var(--radius) - Npx) helpers collapse to 0px too. */
+		--radius: var(--vael-radius-md);
+	}
+
 	* {
 		border-color: var(--vael-border-default);
 	}

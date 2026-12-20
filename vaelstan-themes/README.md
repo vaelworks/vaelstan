@@ -179,7 +179,7 @@ There are no aliases, references, or per-app forks in v1.
 
 Astra is deliberately restrained: layered surfaces (canvas → surface →
 elevated, with sunken stepped the other way; all four steps distinct in every
-non-high-contrast palette), crisp small radii, flat 1px hairlines (`2px` in
+non-high-contrast palette), straight 0px radii, flat 1px hairlines (`2px` in
 high-contrast themes), and a per-family primary accent (amethyst in the classic
 pair, jade/gold in the VaelJS themes, cobalt in the bright pair, silver/slate in
 the muted pairs) under the constant house-purple badge token. The seven
@@ -239,7 +239,7 @@ order, no timestamps:
 4. The color tokens above, plus fixed structure tokens:
    `--vael-font-sans` / `--vael-font-display` (`IBM Plex Sans`, …),
    `--vael-font-mono` (`JetBrains Mono`, …), `--vael-radius-sm/md/lg`
-   (`2px`/`4px`/`6px`), `--vael-border-width` (`1px`, or `2px` for
+   (`0px`/`0px`/`0px`), `--vael-border-width` (`1px`, or `2px` for
    high-contrast IDs), `--vael-border-style: solid`, and
    `--vael-skin-tier: minimal`.
 

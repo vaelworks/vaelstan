@@ -147,7 +147,7 @@
 							<Button
 								variant="outline"
 								href={entry.href}
-								class="h-auto w-full flex-col items-start gap-1 rounded-lg px-4 py-3 text-left whitespace-normal"
+								class="h-auto w-full flex-col items-start gap-1 rounded-none px-4 py-3 text-left whitespace-normal"
 							>
 								<span class="text-sm font-medium">{entry.name}</span>
 								<span class="text-sm whitespace-normal text-muted-foreground">
@@ -156,7 +156,7 @@
 							</Button>
 						{:else}
 							<div
-								class="hairline flex h-full flex-col gap-1 rounded-lg border bg-[var(--vael-bg-sunken)] px-4 py-3"
+								class="hairline flex h-full flex-col gap-1 rounded-none border bg-[var(--vael-bg-sunken)] px-4 py-3"
 								aria-label="{entry.name} — planned, not yet available"
 							>
 								<span class="flex items-center gap-2 text-sm font-medium">

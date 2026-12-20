@@ -41,7 +41,7 @@
 
 <figure
 	data-vael-part="ai-code"
-	class="overflow-hidden rounded-md border border-[var(--vael-border-default)]"
+	class="overflow-hidden rounded-none border border-[var(--vael-border-default)]"
 >
 	<figcaption
 		class="flex min-h-11 items-center gap-2 border-b border-[var(--vael-border-subtle)] bg-[var(--vael-bg-sunken)] px-3 py-1"

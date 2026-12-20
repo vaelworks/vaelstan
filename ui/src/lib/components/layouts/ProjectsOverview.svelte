@@ -94,7 +94,7 @@
 					<li>
 						<Button
 							variant="outline"
-							class="h-auto w-full flex-col items-start gap-1 rounded-[var(--vael-radius-md)] px-3 py-3 text-left whitespace-normal"
+							class="h-auto w-full flex-col items-start gap-1 rounded-none px-3 py-3 text-left whitespace-normal"
 							onclick={() => onOpen(entry)}
 						>
 							<span class="flex w-full items-baseline gap-2">

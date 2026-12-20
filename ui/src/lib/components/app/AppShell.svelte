@@ -947,7 +947,7 @@
 										<span class="hidden lg:inline">Commands</span>
 										<kbd
 											aria-hidden="true"
-											class="hidden rounded border border-border bg-muted px-1 font-mono text-[0.65rem] text-muted-foreground xl:inline"
+											class="hidden rounded-none border border-border bg-muted px-1 font-mono text-[0.65rem] text-muted-foreground xl:inline"
 										>
 											{paletteShortcutLabel}
 										</kbd>

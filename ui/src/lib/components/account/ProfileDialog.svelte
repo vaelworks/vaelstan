@@ -192,7 +192,7 @@
 				<p
 					role="alert"
 					data-vael-part="status-alert"
-					class="rounded-md bg-[var(--vael-status-danger-tint)] px-3 py-2 text-sm text-[var(--vael-status-danger)]"
+					class="rounded-none bg-[var(--vael-status-danger-tint)] px-3 py-2 text-sm text-[var(--vael-status-danger)]"
 				>
 					{controller.storageError}
 				</p>

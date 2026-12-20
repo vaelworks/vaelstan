@@ -105,7 +105,7 @@
 					<li>
 						<Button
 							variant="ghost"
-							class="h-auto w-full justify-start gap-0 rounded-md px-2 py-1.5 text-left font-normal outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring [@media(pointer:coarse)]:min-h-11"
+							class="h-auto w-full justify-start gap-0 rounded-none px-2 py-1.5 text-left font-normal outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring [@media(pointer:coarse)]:min-h-11"
 							onclick={() => onJump(hit)}
 						>
 							<span class="min-w-0 flex-1">

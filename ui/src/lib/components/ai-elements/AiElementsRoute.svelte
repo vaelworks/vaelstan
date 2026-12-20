@@ -183,7 +183,7 @@
 			Select a file in the tree to preview its bundled text.
 		</p>
 	{:else}
-		<div class="hairline mt-3 rounded-[var(--vael-radius-md)] p-3" data-vael-part="ai-file-preview">
+		<div class="hairline mt-3 rounded-none p-3" data-vael-part="ai-file-preview">
 			<h3 class="font-mono text-xs font-medium break-all">{previewFile.path}</h3>
 			<p class="mt-0.5 text-xs text-muted-foreground">
 				{previewLineCount} lines · bundled text, read only
@@ -239,7 +239,7 @@
 		>
 			{#snippet actions()}
 				<p
-					class="shrink-0 rounded-full border border-[var(--vael-border-default)] px-2.5 py-1 text-xs font-medium"
+					class="shrink-0 rounded-none border border-[var(--vael-border-default)] px-2.5 py-1 text-xs font-medium"
 				>
 					Local demo · no model connected
 				</p>

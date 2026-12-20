@@ -120,7 +120,7 @@ html[data-vael-theme='fantasy-christmas'][data-theme='dark']
 		[data-vael-part='view-panel']
 	) {
 	border: 1px solid var(--vael-border-default);
-	border-radius: 10px;
+	border-radius: 0px;
 	box-shadow: 0 8px 20px rgb(0 0 0 / 35%);
 }
 
@@ -149,7 +149,7 @@ html[data-vael-theme='fantasy-christmas'][data-theme='dark']
 		[data-slot='dropdown-menu-content']
 	) {
 	border: 1px solid var(--vael-border-default);
-	border-radius: 12px;
+	border-radius: 0px;
 }
 
 html[data-vael-theme='fantasy-christmas'][data-theme='dark']

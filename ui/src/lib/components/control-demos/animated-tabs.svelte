@@ -91,7 +91,7 @@
 					'pointer-events-none absolute z-0',
 					variant === 'underline'
 						? 'bottom-0 h-0.5 bg-primary'
-						: 'top-1/2 h-8 rounded-md bg-background shadow-sm'
+						: 'top-1/2 h-8 rounded-none bg-background shadow-sm'
 				)}
 				style="left:0;width:{indicator.width}px;transform:translateX({indicator.left}px){variant ===
 				'pill'

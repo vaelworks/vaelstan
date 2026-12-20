@@ -111,7 +111,7 @@
 						<Button
 							variant={selected ? 'secondary' : 'ghost'}
 							aria-current={selected ? 'true' : undefined}
-							class="h-auto min-h-11 w-full justify-start gap-2 rounded-[var(--vael-radius-md)] px-2 py-2 text-left whitespace-normal"
+							class="h-auto min-h-11 w-full justify-start gap-2 rounded-none px-2 py-2 text-left whitespace-normal"
 							style="padding-left: calc(0.5rem + {directory.depth} * 1.5rem)"
 							onclick={() => selectDirectory(directory.path)}
 						>
@@ -216,7 +216,7 @@
 									variant="ghost"
 									aria-current={selected ? 'true' : undefined}
 									aria-label={entry.dirty ? `${entry.path}, unsaved changes` : entry.path}
-									class="h-auto min-h-11 w-full justify-start gap-2 rounded-[var(--vael-radius-md)] px-2 py-2 text-left whitespace-normal focus-visible:ring-2 focus-visible:ring-ring"
+									class="h-auto min-h-11 w-full justify-start gap-2 rounded-none px-2 py-2 text-left whitespace-normal focus-visible:ring-2 focus-visible:ring-ring"
 									onclick={() => (selectedFileId = entry.id)}
 								>
 									<FileTypeIcon path={entry.path} class="shrink-0 text-muted-foreground" />

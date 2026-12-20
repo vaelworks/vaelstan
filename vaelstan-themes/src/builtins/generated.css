@@ -35,9 +35,9 @@
   --vael-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --vael-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --vael-font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --vael-radius-sm: 2px;
-  --vael-radius-md: 4px;
-  --vael-radius-lg: 6px;
+  --vael-radius-sm: 0px;
+  --vael-radius-md: 0px;
+  --vael-radius-lg: 0px;
   --vael-border-width: 1px;
   --vael-border-style: solid;
   --vael-skin-tier: minimal;

@@ -80,10 +80,10 @@
 			placeholder={selectedLabel && !open ? selectedLabel : placeholder}
 			aria-label={ariaLabel}
 			onfocus={() => (open = true)}
-			class="h-9 w-full min-w-0 rounded-lg border border-input bg-transparent pr-9 pl-2.5 text-base transition-colors outline-none placeholder:text-[var(--vael-placeholder-ink)] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
+			class="h-9 w-full min-w-0 rounded-none border border-input bg-transparent pr-9 pl-2.5 text-base transition-colors outline-none placeholder:text-[var(--vael-placeholder-ink)] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30"
 		/>
 		<ComboboxPrimitive.Trigger
-			class="absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+			class="absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-none text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 			aria-label="Open options"
 		>
 			<ChevronDown class="size-4" />
@@ -91,7 +91,7 @@
 	</div>
 	<ComboboxPrimitive.Portal>
 		<ComboboxPrimitive.Content
-			class="z-50 max-h-72 w-(--bits-combobox-anchor-width) min-w-36 overflow-x-hidden overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+			class="z-50 max-h-72 w-(--bits-combobox-anchor-width) min-w-36 overflow-x-hidden overflow-y-auto rounded-none border bg-popover p-1 text-popover-foreground shadow-md"
 			sideOffset={4}
 		>
 			<ComboboxPrimitive.Viewport class="p-0">
@@ -102,7 +102,7 @@
 						<ComboboxPrimitive.Item
 							value={option.value}
 							label={option.label}
-							class="relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:bg-accent data-selected:text-accent-foreground"
+							class="relative flex cursor-default items-center gap-2 rounded-none px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:bg-accent data-selected:text-accent-foreground"
 						>
 							{#snippet children({ selected })}
 								<Check class={cn('size-4 shrink-0', selected ? 'opacity-100' : 'opacity-0')} />

@@ -23,7 +23,7 @@
 	data-vael-part="editor-palette-sample"
 	role="img"
 	aria-label="Editor syntax colour sample"
-	class="flex overflow-hidden rounded-md border font-mono text-[11px] leading-5"
+	class="flex overflow-hidden rounded-none border font-mono text-[11px] leading-5"
 	style="background-color: {tokens.background}; color: {tokens.foreground}"
 >
 	<div

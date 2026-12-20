@@ -2407,8 +2407,9 @@ fn generate_prepaint_js_for(themes: &[Theme]) -> Result<String, ThemeError> {
 /// light theme by ID), then one
 /// `:root[data-vael-theme="<id>"][data-theme="<mode>"]` block per theme in
 /// ID order. Every block sets `color-scheme`, all 31 color tokens in table
-/// order, and the fixed font/radius/border structure tokens (`2px` borders
-/// for high-contrast IDs, `1px` otherwise). Output depends only on the
+/// order, and the fixed font/radius/border structure tokens (straight
+/// `0px` radii; `2px` borders for high-contrast IDs, `1px` otherwise).
+/// Output depends only on the
 /// validated themes: no timestamps, no input ordering.
 pub fn generate_css(themes: &[Theme]) -> Result<String, ThemeError> {
     if themes.is_empty() {
@@ -2514,9 +2515,9 @@ fn push_theme_block(
         line(out, &format!("--vael-font-sans: {FONT_SANS_LINE};"));
         line(out, &format!("--vael-font-mono: {FONT_MONO_LINE};"));
         line(out, &format!("--vael-font-display: {FONT_SANS_LINE};"));
-        line(out, "--vael-radius-sm: 2px;");
-        line(out, "--vael-radius-md: 4px;");
-        line(out, "--vael-radius-lg: 6px;");
+        line(out, "--vael-radius-sm: 0px;");
+        line(out, "--vael-radius-md: 0px;");
+        line(out, "--vael-radius-lg: 0px;");
         let border_width = if theme.is_high_contrast() {
             "2px"
         } else {

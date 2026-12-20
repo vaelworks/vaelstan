@@ -58,7 +58,7 @@ html[data-vael-theme='vercel'][data-theme='dark'] [data-vael-part='brand-mark'] 
 	justify-content: center;
 	width: 1.5rem;
 	height: 1.5rem;
-	border-radius: 7px;
+	border-radius: 0px;
 	background: var(--vael-accent-solid);
 	color: var(--vael-text-on-accent);
 	box-shadow: inset 0 0 0 1px var(--vael-border-default);

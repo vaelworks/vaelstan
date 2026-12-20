@@ -593,7 +593,7 @@
 									{@render dayNumberButton(
 										ymd,
 										`${formatWeekdayShort(ymd)} ${formatYmdShort(ymd)}${ymd === initialToday ? ' (today)' : ''}`,
-										`min-h-11 w-full shrink-0 rounded-md px-2 text-left text-sm font-semibold sm:w-40 ${ymd === selectedYmd ? 'bg-[var(--vael-bg-elevated)] text-[var(--vael-text-primary)] shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : 'text-[var(--vael-text-secondary)]'} ${ymd === initialToday ? 'text-[var(--vael-accent-text)]' : ''}`
+										`min-h-11 w-full shrink-0 rounded-none px-2 text-left text-sm font-semibold sm:w-40 ${ymd === selectedYmd ? 'bg-[var(--vael-bg-elevated)] text-[var(--vael-text-primary)] shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : 'text-[var(--vael-text-secondary)]'} ${ymd === initialToday ? 'text-[var(--vael-accent-text)]' : ''}`
 									)}
 									<div class="flex min-w-0 flex-1 flex-col gap-1.5">
 										{#if dayList.length === 0}
@@ -721,7 +721,7 @@
 							{@render dayNumberButton(
 								ymd,
 								`${formatWeekdayShort(ymd)} ${formatYmdShort(ymd)}`,
-								`min-h-11 rounded-md px-3 text-sm font-medium ${ymd === selectedYmd ? 'bg-[var(--vael-bg-elevated)] shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : ''}`
+								`min-h-11 rounded-none px-3 text-sm font-medium ${ymd === selectedYmd ? 'bg-[var(--vael-bg-elevated)] shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : ''}`
 							)}
 						</div>
 					{:else}
@@ -761,7 +761,7 @@
 													{@render dayNumberButton(
 														ymd,
 														String(Number(ymd.slice(8, 10))),
-														`inline-flex size-8 items-center justify-center rounded-full text-xs font-semibold tabular-nums ${ymd === initialToday ? 'bg-[var(--vael-accent-solid)] text-[var(--vael-text-on-accent)]' : inMonth ? 'text-[var(--vael-text-primary)]' : 'text-muted-foreground'} ${ymd === selectedYmd && ymd !== initialToday ? 'shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : ''}`
+														`inline-flex size-8 items-center justify-center rounded-none text-xs font-semibold tabular-nums ${ymd === initialToday ? 'bg-[var(--vael-accent-solid)] text-[var(--vael-text-on-accent)]' : inMonth ? 'text-[var(--vael-text-primary)]' : 'text-muted-foreground'} ${ymd === selectedYmd && ymd !== initialToday ? 'shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : ''}`
 													)}
 													{#if ymd.slice(8, 10) === '01'}
 														<span class="truncate text-[10px] font-medium text-muted-foreground">
@@ -772,7 +772,7 @@
 													{@render dayNumberButton(
 														ymd,
 														String(Number(ymd.slice(8, 10))),
-														`inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-1 text-sm font-semibold tabular-nums ${ymd === initialToday ? 'text-[var(--vael-accent-text)]' : 'text-[var(--vael-text-secondary)]'} ${ymd === selectedYmd ? 'bg-[var(--vael-bg-elevated)] shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : ''}`
+														`inline-flex min-h-11 flex-1 items-center justify-center rounded-none px-1 text-sm font-semibold tabular-nums ${ymd === initialToday ? 'text-[var(--vael-accent-text)]' : 'text-[var(--vael-text-secondary)]'} ${ymd === selectedYmd ? 'bg-[var(--vael-bg-elevated)] shadow-[inset_0_0_0_2px_var(--vael-focus-ring)]' : ''}`
 													)}
 												{/if}
 											</div>

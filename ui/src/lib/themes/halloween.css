@@ -92,7 +92,7 @@ html[data-vael-theme='halloween']
 		[data-vael-part='view-panel']
 	) {
 	border: 1px solid var(--vael-border-default);
-	border-radius: 18px 18px 8px 8px;
+	border-radius: 0px;
 	background: var(--vael-bg-surface);
 }
 html[data-vael-theme='halloween'] [data-vael-part='navigator-panel'] {
@@ -103,7 +103,7 @@ html[data-vael-theme='halloween'] :is(h1, h2) {
 	letter-spacing: 0.05em;
 }
 html[data-vael-theme='halloween'] :is([data-slot='button'], [data-slot='tabs-trigger']) {
-	border-radius: 6px;
+	border-radius: 0px;
 }
 html[data-vael-theme='halloween']
 	[data-vael-part='navigator']
@@ -140,7 +140,7 @@ html[data-vael-theme='halloween']
 		[data-slot='dropdown-menu-content']
 	) {
 	border: 1px solid var(--vael-border-default);
-	border-radius: 16px 16px 10px 10px;
+	border-radius: 0px;
 }
 html[data-vael-theme='halloween']
 	:is(a, button, input, select, textarea, [tabindex]):focus-visible {

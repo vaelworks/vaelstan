@@ -484,7 +484,7 @@
 		data-rendered-rows={displayed.length}
 		data-total-rows={total}
 		class="relative max-h-[26.25rem] min-h-40 overflow-auto border border-border"
-		style="border-radius: var(--vael-radius-md)"
+		style="border-radius: 0px"
 		onscroll={handleScroll}
 		onfocusin={handleGridFocusIn}
 		onfocusout={handleGridFocusOut}

@@ -191,7 +191,7 @@
 				<p
 					role="alert"
 					data-vael-part="status-alert"
-					class="rounded-md bg-[var(--vael-status-danger-tint)] px-3 py-2 text-sm text-[var(--vael-status-danger)]"
+					class="rounded-none bg-[var(--vael-status-danger-tint)] px-3 py-2 text-sm text-[var(--vael-status-danger)]"
 				>
 					{account.storageError}
 				</p>
@@ -214,7 +214,7 @@
 		<aside aria-label="Theme preview" class="self-start [grid-area:preview] lg:sticky lg:top-6">
 			<div
 				data-vael-part="theme-preview"
-				class="space-y-3 rounded-[var(--vael-radius-md)] border border-[var(--vael-border-default)] bg-[var(--vael-bg-surface)] p-3"
+				class="space-y-3 rounded-none border border-[var(--vael-border-default)] bg-[var(--vael-bg-surface)] p-3"
 			>
 				<div
 					aria-hidden="true"
@@ -222,9 +222,9 @@
 				>
 					<span class="text-sm font-semibold">Vaelstan</span>
 					<span class="ml-auto flex gap-1.5">
-						<span class="h-2 w-10 rounded-full bg-[var(--vael-bg-sunken)]"></span>
-						<span class="h-2 w-10 rounded-full bg-[var(--vael-bg-sunken)]"></span>
-						<span class="h-2 w-10 rounded-full bg-[var(--vael-bg-sunken)]"></span>
+						<span class="h-2 w-10 rounded-none bg-[var(--vael-bg-sunken)]"></span>
+						<span class="h-2 w-10 rounded-none bg-[var(--vael-bg-sunken)]"></span>
+						<span class="h-2 w-10 rounded-none bg-[var(--vael-bg-sunken)]"></span>
 					</span>
 				</div>
 				{#if previewHasScene && artEnabled}
@@ -233,13 +233,13 @@
 						variant="panorama"
 						{artEnabled}
 						style="aspect-ratio: {previewAspect}"
-						class="w-full rounded-[var(--vael-radius-sm)]"
+						class="w-full rounded-none"
 					/>
 				{:else if previewHasScene}
 					<div
 						aria-hidden="true"
 						style="aspect-ratio: {previewAspect}"
-						class="flex w-full items-center justify-center rounded-[var(--vael-radius-sm)] border border-dashed border-[var(--vael-border-default)] bg-[var(--vael-bg-sunken)] text-xs text-muted-foreground"
+						class="flex w-full items-center justify-center rounded-none border border-dashed border-[var(--vael-border-default)] bg-[var(--vael-bg-sunken)] text-xs text-muted-foreground"
 					>
 						No artwork
 					</div>
@@ -250,7 +250,7 @@
 							themeId={artThemeId}
 							variant="companion"
 							{artEnabled}
-							class="hidden h-14 w-14 shrink-0 rounded-[var(--vael-radius-sm)] sm:block"
+							class="hidden h-14 w-14 shrink-0 rounded-none sm:block"
 						/>
 					{/if}
 					<div class="min-w-0">
@@ -337,7 +337,7 @@
 			{#if background.objectUrl !== null}
 				<div
 					data-vael-part="background-preview"
-					class="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--vael-radius-md)] border border-[var(--vael-border-default)] bg-[var(--vael-bg-surface)]"
+					class="relative aspect-[16/9] w-full overflow-hidden rounded-none border border-[var(--vael-border-default)] bg-[var(--vael-bg-surface)]"
 					aria-hidden="true"
 				>
 					<img
@@ -347,7 +347,7 @@
 						style="opacity: {background.opacityPercent / 100}"
 					/>
 					<div
-						class="absolute inset-3 rounded-[var(--vael-radius-sm)] bg-[var(--vael-bg-surface)] p-3 shadow-sm sm:inset-4"
+						class="absolute inset-3 rounded-none bg-[var(--vael-bg-surface)] p-3 shadow-sm sm:inset-4"
 					>
 						<p class="text-sm font-medium">Sample text stays readable</p>
 						<p class="text-xs text-muted-foreground">
@@ -426,7 +426,7 @@
 				<p
 					role="alert"
 					data-vael-part="status-alert"
-					class="rounded-md bg-[var(--vael-status-danger-tint)] px-3 py-2 text-sm text-[var(--vael-status-danger)]"
+					class="rounded-none bg-[var(--vael-status-danger-tint)] px-3 py-2 text-sm text-[var(--vael-status-danger)]"
 				>
 					{background.error}
 				</p>

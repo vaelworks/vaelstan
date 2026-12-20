@@ -80,7 +80,7 @@
 	{#if summaryErrors.length > 0}
 		<div
 			role="alert"
-			class="hairline rounded-lg border-[var(--vael-status-danger)] bg-[var(--vael-status-danger-tint)] px-4 py-3"
+			class="hairline rounded-none border-[var(--vael-status-danger)] bg-[var(--vael-status-danger-tint)] px-4 py-3"
 		>
 			<p class="text-sm font-medium text-[var(--vael-status-danger)]">
 				{summaryErrors.length === 1

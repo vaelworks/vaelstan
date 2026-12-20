@@ -142,7 +142,7 @@
 				<h2 class="shrink-0 text-sm font-semibold">Chat</h2>
 				{#if isLocal}
 					<span
-						class="min-w-0 truncate rounded-full border border-[var(--vael-border-default)] px-2.5 py-1 text-xs font-medium"
+						class="min-w-0 truncate rounded-none border border-[var(--vael-border-default)] px-2.5 py-1 text-xs font-medium"
 						title="Local demo · no model connected"
 					>
 						Local demo · no model connected

@@ -131,7 +131,7 @@
 				aria-label="Preview width"
 			/>
 			<div
-				class="hairline h-8 rounded-[var(--vael-radius-md)] bg-[var(--vael-accent-tint)] transition-[width] duration-150"
+				class="hairline h-8 rounded-none bg-[var(--vael-accent-tint)] transition-[width] duration-150"
 				style="width:{sliderPct}%"
 				aria-hidden="true"
 			></div>
@@ -154,7 +154,7 @@
 				<ToggleGroup.Item value="right" aria-label="Align right"><AlignRight /></ToggleGroup.Item>
 			</ToggleGroup.Root>
 			<p
-				class="hairline rounded-[var(--vael-radius-md)] bg-[var(--vael-bg-sunken)] px-3 py-2 text-sm"
+				class="hairline rounded-none bg-[var(--vael-bg-sunken)] px-3 py-2 text-sm"
 				style="text-align:{alignment}"
 				aria-live="polite"
 			>
@@ -171,7 +171,7 @@
 				bind:value={selectedDate}
 				locale="en-GB"
 				weekStartsOn={1}
-				class="hairline rounded-[var(--vael-radius-md)] border"
+				class="hairline rounded-none border"
 			/>
 			<div class="min-w-56 flex-1 space-y-2">
 				<p class="text-sm" aria-live="polite">
@@ -197,7 +197,7 @@
 				bind:value={rangeValue}
 				locale="en-GB"
 				weekStartsOn={1}
-				class="hairline w-fit rounded-[var(--vael-radius-md)] border"
+				class="hairline w-fit rounded-none border"
 			/>
 			<p class="text-sm" aria-live="polite">{rangeText}</p>
 		</div>

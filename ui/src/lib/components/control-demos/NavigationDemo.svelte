@@ -148,7 +148,7 @@
 
 			<Collapsible.Root>
 				<Collapsible.Trigger
-					class="group flex min-h-11 w-full items-center justify-between rounded-lg border px-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+					class="group flex min-h-11 w-full items-center justify-between rounded-none border px-3 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 				>
 					<span>README.md details</span>
 					<ChevronDown class="size-4 transition-transform group-data-[state=open]:rotate-180" />
@@ -230,7 +230,7 @@
 		<h3 id="navigation-context-heading" class="font-medium">Context menu</h3>
 		<ContextMenu.Root>
 			<ContextMenu.Trigger
-				class="hairline flex min-h-24 w-full max-w-xl items-center justify-center rounded-lg border-dashed p-4 text-center text-sm text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+				class="hairline flex min-h-24 w-full max-w-xl items-center justify-center rounded-none border-dashed p-4 text-center text-sm text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 			>
 				<span>
 					README.md — right-click, long-press, or use the keyboard menu key.

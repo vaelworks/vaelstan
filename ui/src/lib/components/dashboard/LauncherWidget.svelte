@@ -62,7 +62,7 @@
 						rel={link.url.startsWith('/') ? undefined : 'noopener noreferrer'}
 					>
 						<span
-							class="flex size-9 shrink-0 items-center justify-center rounded-[var(--vael-radius-md)] bg-secondary text-secondary-foreground"
+							class="flex size-9 shrink-0 items-center justify-center rounded-none bg-secondary text-secondary-foreground"
 							aria-hidden="true"
 						>
 							<LinkIcon class="size-4.5" />
@@ -80,7 +80,7 @@
 						aria-label={`${link.label} (preview, not a link)`}
 					>
 						<span
-							class="flex size-9 shrink-0 items-center justify-center rounded-[var(--vael-radius-md)] bg-secondary text-secondary-foreground"
+							class="flex size-9 shrink-0 items-center justify-center rounded-none bg-secondary text-secondary-foreground"
 							aria-hidden="true"
 						>
 							<LinkIcon class="size-4.5" />

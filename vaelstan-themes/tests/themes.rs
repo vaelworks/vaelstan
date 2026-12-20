@@ -399,7 +399,9 @@ fn generated_css_layout_fallbacks_and_gzip_budget() {
         bare.contains("--vael-font-mono: \"JetBrains Mono\""),
         "{bare}"
     );
-    assert!(bare.contains("--vael-radius-md: 4px;"), "{bare}");
+    assert!(bare.contains("--vael-radius-sm: 0px;"), "{bare}");
+    assert!(bare.contains("--vael-radius-md: 0px;"), "{bare}");
+    assert!(bare.contains("--vael-radius-lg: 0px;"), "{bare}");
     assert!(bare.contains("--vael-border-width: 1px;"), "{bare}");
     assert!(
         css.contains("@media (prefers-color-scheme: light) {"),

@@ -182,7 +182,7 @@
 				{#each kindTotals as row (row.kind)}
 					<li class="flex items-center gap-1.5">
 						<span
-							class="inline-block size-2.5 rounded-sm"
+							class="inline-block size-2.5 rounded-none"
 							style="background:{kindColor(row.kind)}"
 							aria-hidden="true"
 						></span>
