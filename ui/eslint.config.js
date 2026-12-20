@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default [
 	{
-		ignores: ['.svelte-kit/**', 'build/**', 'node_modules/**']
+		ignores: ['.svelte-kit/**', 'build/**', 'storybook-static/**', 'node_modules/**']
 	},
 	...tseslint.configs.recommended,
 	...svelte.configs['flat/recommended'],

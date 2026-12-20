@@ -16,7 +16,23 @@ Status: **first milestone runnable.** The shared theme library (`vaelstan-themes
 | Desktop | Rust with Rune, in an isolated workspace | Planned |
 | Mobile | Rust | Planned |
 | Backend | Rust on the foundation -> Vaelx -> Laravel layers below | Runnable here for the local chat sample only (`vaelstan-server`, loopback SSE backend on published `laravel-rust` 0.4.0, fake-verified; live OpenCode turn pending; opt-in local log tail and persisted SQLite sample metrics/traces/errors on the published `neotales-dbapi`/`neotales-migration` 0.1.2 — no SQLx, no native OTLP/SDK yet); the wider backend stays planned, adapters shipped externally (see Versions) |
-| Web | SvelteKit: Svelte 5, SvelteKit 3, Tailwind v4, shadcn-svelte | Runnable here in `ui/` (sample workspace, file editing, unified whole-theme switching — thirteen ordinary themes, the high-contrast pair, and seven expressive themes with Christmas fully realised in the UI, one v2 preference, no independent skin pairing — a browser-local account/profile menu with persistent personal settings, a searchable Components catalogue at `/components` linking the working demo pages (including a labelled local fictional sign-in demo at `/sign-in` with no actual authentication, nothing sent or stored, and a local calendar at `/components/calendar` with synthetic in-memory events in five views and the shared component header; the AI File Tree entry links to `/components/ai` — see `ui/README.md`), chat wired to the loopback backend, and the opt-in log dock + diagnostics view (metrics/traces/errors tabs); editor saves browser-local) |
+| Web | SvelteKit: Svelte 5, SvelteKit 3, Tailwind v4, shadcn-svelte | Runnable here in `ui/` (sample workspace, file editing, unified whole-theme switching — thirteen ordinary themes, the high-contrast pair, and seven expressive themes with Christmas fully realised in the UI, one v2 preference, no independent skin pairing — a browser-local account/profile menu with persistent personal settings, a searchable Components catalogue at `/components` linking the working demo pages (including a labelled local fictional sign-in demo at `/sign-in` with no actual authentication, nothing sent or stored, and a local calendar at `/components/calendar` with synthetic in-memory events in five views and the shared component header; the AI File Tree entry links to `/components/ai` — see `ui/README.md`), chat wired to the loopback backend, Storybook 11 component catalogue (`ui/.storybook/`, stories in `ui/src/stories/` — Button/Badge/Input/Tabs/Card/Checkbox/Switch with a 52-theme + System toolbar switcher, density, and motion globals over the generated theme sheets; `pnpm --dir ui storybook` / `build-storybook`, static output git-ignored), and the opt-in log dock + diagnostics view (metrics/traces/errors tabs); editor saves browser-local) |
+
+## Multi-platform architecture roadmap
+
+One theme system (`vaelstan-themes`, shipped and runnable here) consumed by every surface; rendering differs per surface, token ownership never forks. Labels are honest per `AGENTS.md`: nothing is shipped until it runs in this repo.
+
+| Layer | What | Status |
+|---|---|---|
+| Shared themes | 52 Vaelstan themes (22 core + 30-theme pack), generated CSS/picker/prepaint, zero-cyan + straight-border rules | Shipped here (`vaelstan-themes/`) |
+| Web reusable components | shadcn-svelte primitives in `ui/src/lib/components/ui/` over `--vael-*` tokens; Storybook catalogue for core components | Shipped here (`ui/`, `.storybook/`) |
+| Web app | SvelteKit sample workspace app (above) | Shipped here (`ui/`) |
+| CLI | Rust `vaelstan` CLI (themes, completions, opt-in `shell-env`) applying the same themes natively | Shipped here (wider CLI surface planned) |
+| Desktop | Rune (isolated workspace) + rune-kit equivalents under the same palette/rail contracts | Planned — no desktop code in this repo |
+| Mobile | Rust mobile surface applying the shared themes natively | Planned — no mobile code in this repo |
+| Backend | foundation -> Vaelx -> Laravel adapters (see Backend layers); `vaelstan-server` loopback sample | Sample shipped here; wider backend planned, adapters shipped externally |
+
+Near-term web work stays inside the shipped row: extend Storybook coverage beyond the core components and keep it gate-verified (`pnpm --dir ui build-storybook`). Desktop and mobile move to shipped only when runnable samples land in this repo and pass their own gates.
 
 ## Spec feedback loop
 

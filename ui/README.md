@@ -45,7 +45,24 @@ pnpm build:static # static-mode build in build/ (preview/static host; no backend
 pnpm check        # svelte-check
 pnpm lint         # prettier + eslint + zero-cyan gate
 pnpm test         # vitest (unit, component, axe, zero-cyan)
+pnpm storybook    # Storybook dev server at http://localhost:6006 (component catalogue)
+pnpm build-storybook # static Storybook build in storybook-static/ (git-ignored)
 ```
+
+### Storybook (shipped)
+
+Storybook 11 (`@storybook/sveltekit` + `@storybook/addon-a11y`, configured in
+`.storybook/main.ts` / `.storybook/preview.ts`) catalogues the core
+shadcn-svelte + Vaelstan components under `src/stories/` (Button, Badge,
+Input, Tabs, Card, Checkbox, Switch) with working Controls for their
+variants and states. The preview loads the generated Vaelstan theme sheets
+(`generated.css` + `pack.css` from `vaelstan-themes`) and `src/app.css`, so
+components render identically to the app — zero cyan and straight 0px
+borders included. Toolbar globals switch all 52 shared themes plus System
+(`data-vael-theme` / `data-theme` on `<html>`, loaded from
+`picker-extended.json`), density (comfortable/compact), and motion
+(normal/reduced) without reload. `pnpm build-storybook` is verified by the
+gates below; the static output is git-ignored and never committed.
 
 `VAELSTAN_BACKEND_MODE` is validated at build time (`server`,
 `static`, or unset = server); an unknown value fails the build. The mode
