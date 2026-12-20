@@ -52,7 +52,7 @@ export interface PersonalSettings {
 }
 
 /** Storage key for the personal settings object. */
-export const PERSONAL_SETTINGS_STORAGE_KEY = 'app-standards:sample-workspace:personal-settings:v1';
+export const PERSONAL_SETTINGS_STORAGE_KEY = 'vaelstan:sample-workspace:personal-settings:v1';
 
 /** Fallback display name whenever the stored name is empty or invalid. */
 export const DEFAULT_DISPLAY_NAME = 'Local user';

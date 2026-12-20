@@ -8,8 +8,8 @@ export default defineConfig({
 	// static-mode tests inject the mode explicitly instead of relying
 	// on the process environment.
 	define: {
-		__APP_STANDARDS_BACKEND_MODE__: JSON.stringify(
-			process.env.APP_STANDARDS_BACKEND_MODE === 'static' ? 'static' : 'server'
+		__VAELSTAN_BACKEND_MODE__: JSON.stringify(
+			process.env.VAELSTAN_BACKEND_MODE === 'static' ? 'static' : 'server'
 		)
 	},
 	plugins: [svelte()],

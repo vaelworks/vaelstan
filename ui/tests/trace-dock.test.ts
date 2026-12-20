@@ -466,7 +466,7 @@ describe('DiagnosticsDock (server)', () => {
 					seq: 1,
 					tsMs: T0 + 10,
 					level: 'error',
-					target: 'app_standards_server::provider',
+					target: 'vaelstan_server::provider',
 					message: 'Linked server line',
 					fields: { outcome: 'provider_error' },
 					traceId: TRACE,
@@ -483,7 +483,7 @@ describe('DiagnosticsDock (server)', () => {
 					seq: 2,
 					tsMs: T0 + 20,
 					level: 'info',
-					target: 'app_standards_server::provider',
+					target: 'vaelstan_server::provider',
 					message: 'Unrelated server line',
 					fields: {},
 					traceId: 'c'.repeat(32),
@@ -553,12 +553,12 @@ describe('DiagnosticsDock (server)', () => {
 			seq,
 			ts_ms: T0 + seq * 10,
 			level: 'info',
-			target: 'app_standards_server::provider',
+			target: 'vaelstan_server::provider',
 			message,
 			fields: {},
 			trace_id: null,
 			segments: [{ text: message, fg: null, bold: false, dim: false, italic: false }],
-			line: `INFO app_standards_server::provider ${message}`
+			line: `INFO vaelstan_server::provider ${message}`
 		};
 		return `event: log\ndata: ${JSON.stringify(payload)}\n\n`;
 	}

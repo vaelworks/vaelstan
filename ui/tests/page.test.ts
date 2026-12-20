@@ -13,7 +13,7 @@ function renderShell(props: { pathname?: string; mode?: 'server' | 'static' } = 
 	return render(AppShell, { props: { pathname: '/', ...props } });
 }
 
-const SAVED_KEY = 'app-standards:sample-workspace:saved-files:v1';
+const SAVED_KEY = 'vaelstan:sample-workspace:saved-files:v1';
 
 function editor(): HTMLTextAreaElement {
 	return screen.getByLabelText(/Editing /) as HTMLTextAreaElement;
@@ -23,7 +23,7 @@ describe('sample workspace page', () => {
 	beforeEach(() => {
 		// jsdom cannot measure layout for the rich editors; pin the
 		// textarea engine, which serves the same handle contract.
-		localStorage.setItem('app-standards:sample-workspace:editor-engine:v1', 'textarea');
+		localStorage.setItem('vaelstan:sample-workspace:editor-engine:v1', 'textarea');
 	});
 
 	afterEach(() => {
@@ -138,7 +138,7 @@ describe('sample workspace page', () => {
 		await fireEvent.click(artworkSwitch);
 		await vi.waitFor(() => {
 			const stored = JSON.parse(
-				localStorage.getItem('app-standards:sample-workspace:app-settings:v1') ?? '{}'
+				localStorage.getItem('vaelstan:sample-workspace:app-settings:v1') ?? '{}'
 			) as Record<string, unknown>;
 			expect(stored.decorativeArtwork).toBe(false);
 			expect(stored.showStatusBar).toBe(false);
@@ -191,7 +191,7 @@ describe('sample workspace page', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Apply theme' }));
 		expect(document.documentElement.getAttribute('data-vael-theme')).toBe('midnight-cobalt');
 		expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-		expect(localStorage.getItem('app-standards:sample-workspace:theme-preference:v2')).toBe(
+		expect(localStorage.getItem('vaelstan:sample-workspace:theme-preference:v2')).toBe(
 			'midnight-cobalt'
 		);
 		expect(editor().value).toBe('draft kept across themes\n');
@@ -345,7 +345,7 @@ describe('sample workspace page', () => {
 
 	it('edits the profile name and portrait and persists them', async () => {
 		localStorage.setItem(
-			'app-standards:sample-workspace:personal-settings:v1',
+			'vaelstan:sample-workspace:personal-settings:v1',
 			JSON.stringify({
 				version: 1,
 				localId: 'local-test-id',
@@ -374,7 +374,7 @@ describe('sample workspace page', () => {
 		await fireEvent.click(screen.getByRole('button', { name: /Use portrait Jarl/ }));
 
 		const stored = JSON.parse(
-			localStorage.getItem('app-standards:sample-workspace:personal-settings:v1') ?? '{}'
+			localStorage.getItem('vaelstan:sample-workspace:personal-settings:v1') ?? '{}'
 		) as Record<string, unknown>;
 		expect(stored.displayName).toBe('Ada Lovelace');
 		expect(stored.avatarOverride).toBe('party-viking-jarl');
@@ -382,13 +382,13 @@ describe('sample workspace page', () => {
 
 		await fireEvent.click(screen.getByRole('button', { name: 'Reset to assigned portrait' }));
 		const afterReset = JSON.parse(
-			localStorage.getItem('app-standards:sample-workspace:personal-settings:v1') ?? '{}'
+			localStorage.getItem('vaelstan:sample-workspace:personal-settings:v1') ?? '{}'
 		) as Record<string, unknown>;
 		expect(afterReset.avatarOverride).toBeNull();
 	});
 
 	it('lists the party portraits first and persists a picked party portrait', async () => {
-		const settingsKey = 'app-standards:sample-workspace:personal-settings:v1';
+		const settingsKey = 'vaelstan:sample-workspace:personal-settings:v1';
 		localStorage.setItem(
 			settingsKey,
 			JSON.stringify({
@@ -463,7 +463,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('moves between portraits with arrow keys without selecting until activation', async () => {
-		const settingsKey = 'app-standards:sample-workspace:personal-settings:v1';
+		const settingsKey = 'vaelstan:sample-workspace:personal-settings:v1';
 		localStorage.setItem(
 			settingsKey,
 			JSON.stringify({
@@ -536,7 +536,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('persists a picked goblin specialist portrait across reload', async () => {
-		const settingsKey = 'app-standards:sample-workspace:personal-settings:v1';
+		const settingsKey = 'vaelstan:sample-workspace:personal-settings:v1';
 		localStorage.setItem(
 			settingsKey,
 			JSON.stringify({
@@ -569,7 +569,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('migrates a stored retired portrait override to its successor and keeps it across reload', async () => {
-		const settingsKey = 'app-standards:sample-workspace:personal-settings:v1';
+		const settingsKey = 'vaelstan:sample-workspace:personal-settings:v1';
 		localStorage.setItem(
 			settingsKey,
 			JSON.stringify({
@@ -610,7 +610,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('migrates a stored legacy portrait override to its current successor, persists it on the next commit, and resets to the assigned portrait', async () => {
-		const settingsKey = 'app-standards:sample-workspace:personal-settings:v1';
+		const settingsKey = 'vaelstan:sample-workspace:personal-settings:v1';
 		localStorage.setItem(
 			settingsKey,
 			JSON.stringify({
@@ -659,9 +659,7 @@ describe('sample workspace page', () => {
 		expect(stored.motion).toBe('allowed');
 		expect(stored.skin).toBeUndefined();
 		expect(stored.skinMotionAllowed).toBeUndefined();
-		expect(localStorage.getItem('app-standards:sample-workspace:theme-preference:v2')).toBe(
-			'halloween'
-		);
+		expect(localStorage.getItem('vaelstan:sample-workspace:theme-preference:v2')).toBe('halloween');
 
 		// Reloading keeps the migrated portrait (no migration loop).
 		unmount();
@@ -685,7 +683,7 @@ describe('sample workspace page', () => {
 
 	it('keeps a newly picked portrait for the tab and shows the storage error when saving is denied', async () => {
 		localStorage.setItem(
-			'app-standards:sample-workspace:personal-settings:v1',
+			'vaelstan:sample-workspace:personal-settings:v1',
 			JSON.stringify({
 				version: 1,
 				localId: 'local-test-id',
@@ -711,7 +709,7 @@ describe('sample workspace page', () => {
 		expect(screen.getByRole('alert').textContent).toMatch(/Personal settings could not be saved/);
 		expect(screen.getByText('Portrait you picked: Sky Pirate')).toBeTruthy();
 		const stored = JSON.parse(
-			localStorage.getItem('app-standards:sample-workspace:personal-settings:v1') ?? '{}'
+			localStorage.getItem('vaelstan:sample-workspace:personal-settings:v1') ?? '{}'
 		) as Record<string, unknown>;
 		expect(stored.avatarOverride).toBe('viking-skald');
 	});
@@ -730,7 +728,7 @@ describe('sample workspace page', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Compact' }));
 		expect(document.documentElement.getAttribute('data-vael-density')).toBe('compact');
 		const stored = JSON.parse(
-			localStorage.getItem('app-standards:sample-workspace:personal-settings:v1') ?? '{}'
+			localStorage.getItem('vaelstan:sample-workspace:personal-settings:v1') ?? '{}'
 		) as Record<string, unknown>;
 		expect(stored.density).toBe('compact');
 		expect(editor().value).toBe('draft kept across settings\n');
@@ -774,11 +772,11 @@ describe('sample workspace page', () => {
 		expect(container.querySelector('img[src*="storybook"]')).toBeNull();
 		expect(editor().value).toBe('draft kept across whole themes\n');
 
-		expect(localStorage.getItem('app-standards:sample-workspace:theme-preference:v2')).toBe(
+		expect(localStorage.getItem('vaelstan:sample-workspace:theme-preference:v2')).toBe(
 			'winter-yuletide'
 		);
 		const stored = JSON.parse(
-			localStorage.getItem('app-standards:sample-workspace:personal-settings:v1') ?? '{}'
+			localStorage.getItem('vaelstan:sample-workspace:personal-settings:v1') ?? '{}'
 		) as Record<string, unknown>;
 		// Personal settings carry no independent skin choice any more.
 		expect('skin' in stored).toBe(false);
@@ -871,7 +869,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('lets plain-text gutter numbers inherit the editor gutter ink', async () => {
-		localStorage.setItem('app-standards:sample-workspace:theme-preference:v2', 'winter-yuletide');
+		localStorage.setItem('vaelstan:sample-workspace:theme-preference:v2', 'winter-yuletide');
 		const { container } = renderShell();
 		await vi.waitFor(() => {
 			expect(
@@ -896,7 +894,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('keeps the inactive workspace hidden and inert under forced colors, with plain structure', async () => {
-		localStorage.setItem('app-standards:sample-workspace:theme-preference:v2', 'winter-yuletide');
+		localStorage.setItem('vaelstan:sample-workspace:theme-preference:v2', 'winter-yuletide');
 		const originalMatchMedia = window.matchMedia;
 		window.matchMedia = ((query: string) => ({
 			matches: query.includes('forced-colors'),
@@ -922,7 +920,7 @@ describe('sample workspace page', () => {
 			expect(content.className).not.toContain('p-2');
 			expect(container.querySelector('img[src^="/skins/"]')).toBeNull();
 			// The stored preference itself is untouched.
-			expect(localStorage.getItem('app-standards:sample-workspace:theme-preference:v2')).toBe(
+			expect(localStorage.getItem('vaelstan:sample-workspace:theme-preference:v2')).toBe(
 				'winter-yuletide'
 			);
 		} finally {
@@ -931,7 +929,7 @@ describe('sample workspace page', () => {
 	});
 
 	it('keeps the textarea foreground/background pair together under the Christmas follow palette', async () => {
-		localStorage.setItem('app-standards:sample-workspace:theme-preference:v2', 'winter-yuletide');
+		localStorage.setItem('vaelstan:sample-workspace:theme-preference:v2', 'winter-yuletide');
 		const { container } = renderShell();
 		await vi.waitFor(() => {
 			expect(
@@ -950,9 +948,9 @@ describe('sample workspace page', () => {
 	});
 
 	it('migrates a legacy skin over the old colour on first load, preserving the profile', async () => {
-		localStorage.setItem('app-standards:sample-workspace:theme-preference:v1', 'obsidian-amethyst');
+		localStorage.setItem('vaelstan:sample-workspace:theme-preference:v1', 'obsidian-amethyst');
 		localStorage.setItem(
-			'app-standards:sample-workspace:personal-settings:v1',
+			'vaelstan:sample-workspace:personal-settings:v1',
 			JSON.stringify({
 				version: 1,
 				localId: 'local-test-id',
@@ -969,9 +967,7 @@ describe('sample workspace page', () => {
 			expect(document.documentElement.getAttribute('data-vael-theme')).toBe('halloween');
 		});
 		expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-		expect(localStorage.getItem('app-standards:sample-workspace:theme-preference:v2')).toBe(
-			'halloween'
-		);
+		expect(localStorage.getItem('vaelstan:sample-workspace:theme-preference:v2')).toBe('halloween');
 		// Halloween trim: pumpkin-lights nav strip, no rail/scene art.
 		expect(container.querySelector('[data-vael-part="theme-rail"] img')).toBeNull();
 		expect(
@@ -979,7 +975,7 @@ describe('sample workspace page', () => {
 		).toContain('/skins-trim/halloween/pumpkin-lights.svg');
 		// Profile fields survive migration untouched.
 		const stored = JSON.parse(
-			localStorage.getItem('app-standards:sample-workspace:personal-settings:v1') ?? '{}'
+			localStorage.getItem('vaelstan:sample-workspace:personal-settings:v1') ?? '{}'
 		) as Record<string, unknown>;
 		// The stored JSON is only rewritten by a settings commit; the
 		// migration itself never rewrites it.
@@ -989,12 +985,9 @@ describe('sample workspace page', () => {
 	});
 
 	it('retains high contrast over a legacy skin at migration, with no art', async () => {
+		localStorage.setItem('vaelstan:sample-workspace:theme-preference:v1', 'high-contrast-dark');
 		localStorage.setItem(
-			'app-standards:sample-workspace:theme-preference:v1',
-			'high-contrast-dark'
-		);
-		localStorage.setItem(
-			'app-standards:sample-workspace:personal-settings:v1',
+			'vaelstan:sample-workspace:personal-settings:v1',
 			JSON.stringify({
 				version: 1,
 				localId: 'local-test-id',
@@ -1010,7 +1003,7 @@ describe('sample workspace page', () => {
 		await vi.waitFor(() => {
 			expect(document.documentElement.getAttribute('data-vael-theme')).toBe('high-contrast-dark');
 		});
-		expect(localStorage.getItem('app-standards:sample-workspace:theme-preference:v2')).toBe(
+		expect(localStorage.getItem('vaelstan:sample-workspace:theme-preference:v2')).toBe(
 			'high-contrast-dark'
 		);
 		expect(container.querySelector('img[src^="/skins/"]')).toBeNull();
@@ -1125,9 +1118,7 @@ describe('sample workspace page', () => {
 		expect(attribution?.textContent).toContain('Dracula Theme');
 		await fireEvent.click(await screen.findByText('Dracula', { selector: 'span' }));
 
-		expect(localStorage.getItem('app-standards:sample-workspace:editor-palette:v1')).toBe(
-			'dracula'
-		);
+		expect(localStorage.getItem('vaelstan:sample-workspace:editor-palette:v1')).toBe('dracula');
 		await vi.waitFor(() => {
 			expect(
 				container.querySelector('[data-editor-palette="dracula"]'),
@@ -1155,11 +1146,8 @@ describe('sample workspace page', () => {
 	});
 
 	it('forces application editor colours under a high-contrast theme but keeps the choice', async () => {
-		localStorage.setItem(
-			'app-standards:sample-workspace:theme-preference:v2',
-			'high-contrast-dark'
-		);
-		localStorage.setItem('app-standards:sample-workspace:editor-palette:v1', 'dracula');
+		localStorage.setItem('vaelstan:sample-workspace:theme-preference:v2', 'high-contrast-dark');
+		localStorage.setItem('vaelstan:sample-workspace:editor-palette:v1', 'dracula');
 		const { container } = renderShell();
 		await vi.waitFor(() => {
 			expect(
@@ -1168,9 +1156,7 @@ describe('sample workspace page', () => {
 			).toBeTruthy();
 		});
 		// The stored choice itself is not rewritten.
-		expect(localStorage.getItem('app-standards:sample-workspace:editor-palette:v1')).toBe(
-			'dracula'
-		);
+		expect(localStorage.getItem('vaelstan:sample-workspace:editor-palette:v1')).toBe('dracula');
 
 		await fireEvent.click(screen.getByRole('button', { name: /Account menu for/ }));
 		await fireEvent.click(await screen.findByRole('menuitem', { name: /Personal settings/ }));

@@ -1,0 +1,33 @@
+[package]
+name = "vaelstan-cli"
+version = "0.0.0-alpha.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+publish = false
+description = "vaelstan command line interface (themes list, check, and css; completions; optional shell-env)"
+
+[[bin]]
+name = "vaelstan"
+path = "src/main.rs"
+
+[features]
+default = []
+# Expose `shell-env emit` / `shell-env check` in the binary, linking the
+# shell-env plan types and (via the dependency declaration) its `generate`
+# renderers. Off by default: the shipped binary then contains no shell-env
+# command and no renderer code.
+shell-env = ["dep:vaelstan-shell-env"]
+
+[dependencies]
+vaelstan-themes = { path = "../vaelstan-themes", version = "0.0.0-alpha.0" }
+vaelstan-command = { path = "../vaelstan-command", version = "0.0.0-alpha.0" }
+vaelstan-shell-env = { path = "../vaelstan-shell-env", version = "0.0.0-alpha.0", features = ["generate"], optional = true }
+
+# Build-time only: `build.rs` renders the completion scripts from the
+# shared static tree. The generator code is never a runtime dependency.
+[build-dependencies]
+vaelstan-command = { path = "../vaelstan-command", version = "0.0.0-alpha.0", features = ["completions"] }
+
+[dev-dependencies]
+vaelstan-themes = { path = "../vaelstan-themes", version = "0.0.0-alpha.0" }

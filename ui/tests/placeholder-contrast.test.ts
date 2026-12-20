@@ -30,7 +30,7 @@ function placeholderInk(muted: string, primary: string): string {
 
 describe('placeholder contrast across all built-in themes', () => {
 	it('keeps placeholder ink at or above 4.5:1 on every surface', () => {
-		const dir = join(process.cwd(), '../app-standards-themes/src/builtins');
+		const dir = join(process.cwd(), '../vaelstan-themes/src/builtins');
 		// Derived from the generated registry, never hand-listed: a newly
 		// registered theme is covered automatically.
 		const picker = JSON.parse(readFileSync(join(dir, 'picker-extended.json'), 'utf8')) as {

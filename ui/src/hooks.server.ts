@@ -18,9 +18,9 @@
  * from the same registry and drift-checked against the snapshot in tests.
  */
 import type { Handle } from '@sveltejs/kit/hooks';
-import generatedCss from '../../app-standards-themes/src/builtins/generated.css?raw';
-import packCss from '../../app-standards-themes/src/builtins/pack.css?raw';
-import prepaintJs from '../../app-standards-themes/src/builtins/prepaint-extended.js?raw';
+import generatedCss from '../../vaelstan-themes/src/builtins/generated.css?raw';
+import packCss from '../../vaelstan-themes/src/builtins/pack.css?raw';
+import prepaintJs from '../../vaelstan-themes/src/builtins/prepaint-extended.js?raw';
 
 const EXTERNAL_PREPAINT = '<script src="/theme-prepaint.js"></script>';
 

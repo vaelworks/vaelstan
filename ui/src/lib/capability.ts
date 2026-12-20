@@ -6,10 +6,10 @@
  * never probed at runtime (a probe is itself an unavailable request on a
  * static host, and SPA fallbacks answer it with misleading HTML):
  *
- * - `pnpm build` (and `pnpm dev` under a running `app-standards-server`)
+ * - `pnpm build` (and `pnpm dev` under a running `vaelstan-server`)
  *   is the **server** artifact: chat, server logs, and diagnostics use
  *   `/api/*` on the same origin. The default build stays server so the
- *   documented `app-standards-server` flow keeps working unchanged.
+ *   documented `vaelstan-server` flow keeps working unchanged.
  * - `pnpm build:static` (and `pnpm dev`, see `ui/package.json`) is the
  *   **static** artifact for previews/static hosts with no backend: it
  *   makes no `/api/*` requests at all and shows browser-local views
@@ -18,7 +18,7 @@
  * Resolution is fail-closed: `static` → static; `server` or undefined
  * (plain `pnpm build`, component tests) → server; anything else →
  * static. The vite config also throws at build time on an unknown
- * `APP_STANDARDS_BACKEND_MODE`, so a typo fails the build instead of
+ * `VAELSTAN_BACKEND_MODE`, so a typo fails the build instead of
  * shipping a silently wrong artifact; this runtime rule is the second
  * line of defence for bundles built without that config.
  */
@@ -35,7 +35,7 @@ export interface UiCapability {
 }
 
 /** Injected by `vite.config.ts` / `vitest.config.ts` `define`. */
-declare const __APP_STANDARDS_BACKEND_MODE__: string | undefined;
+declare const __VAELSTAN_BACKEND_MODE__: string | undefined;
 
 /**
  * Resolve a raw build-time mode value. Pure and exported so the
@@ -52,9 +52,7 @@ export function resolveBackendMode(raw: string | undefined): BackendMode {
 /** Capability resolved once at startup from the build-time define. */
 export const capability: UiCapability = (() => {
 	const raw =
-		typeof __APP_STANDARDS_BACKEND_MODE__ !== 'undefined'
-			? __APP_STANDARDS_BACKEND_MODE__
-			: undefined;
+		typeof __VAELSTAN_BACKEND_MODE__ !== 'undefined' ? __VAELSTAN_BACKEND_MODE__ : undefined;
 	const mode = resolveBackendMode(raw);
 	return { mode, hasBackend: mode === 'server' };
 })();

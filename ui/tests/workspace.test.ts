@@ -69,7 +69,7 @@ describe('browser-local storage', () => {
 	});
 
 	it('surfaces unreadable saved data', () => {
-		localStorage.setItem('app-standards:sample-workspace:saved-files:v1', '{not json');
+		localStorage.setItem('vaelstan:sample-workspace:saved-files:v1', '{not json');
 		const result = loadSavedFiles();
 		expect(result.saved).toEqual({});
 		expect(result.error).toMatch(/could not be read/);

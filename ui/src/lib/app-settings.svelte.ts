@@ -11,7 +11,7 @@
  */
 
 /** Storage key for the app-wide settings JSON (separate from personal). */
-export const APP_SETTINGS_STORAGE_KEY = 'app-standards:sample-workspace:app-settings:v1';
+export const APP_SETTINGS_STORAGE_KEY = 'vaelstan:sample-workspace:app-settings:v1';
 
 /** App-wide browser-local preferences. */
 export interface AppSettings {

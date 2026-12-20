@@ -115,7 +115,7 @@ configured, removed, reordered (buttons and pointer drag) and resized
 (width select). Reset restores the default layout behind a confirmation.
 
 Persistence is browser-local only, under the dedicated key
-`app-standards:dashboard:v1`. The page says so explicitly. A failed
+`vaelstan:dashboard:v1`. The page says so explicitly. A failed
 write (quota/unavailable storage) preserves the previously saved
 layout and reports the error; a failed import preserves both the
 current view and the saved layout.

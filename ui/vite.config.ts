@@ -8,16 +8,16 @@ import tailwindcss from '@tailwindcss/vite';
 // `server` build the server artifact; `static` builds the preview
 // artifact. Anything else is a typo — fail the build loudly instead of
 // shipping a silently mislabelled artifact.
-const backendMode = process.env.APP_STANDARDS_BACKEND_MODE;
+const backendMode = process.env.VAELSTAN_BACKEND_MODE;
 if (backendMode !== undefined && backendMode !== 'server' && backendMode !== 'static') {
 	throw new Error(
-		`APP_STANDARDS_BACKEND_MODE must be "server", "static", or unset (got "${backendMode}").`
+		`VAELSTAN_BACKEND_MODE must be "server", "static", or unset (got "${backendMode}").`
 	);
 }
 
 export default defineConfig({
 	define: {
-		__APP_STANDARDS_BACKEND_MODE__: JSON.stringify(backendMode ?? 'server')
+		__VAELSTAN_BACKEND_MODE__: JSON.stringify(backendMode ?? 'server')
 	},
 	resolve: {
 		alias: [

@@ -8,7 +8,7 @@
  * Writing returns an error string instead of throwing for the same
  * reason; the draft stays editable either way.
  */
-const STORAGE_KEY = 'app-standards:sample-workspace:saved-files:v1';
+const STORAGE_KEY = 'vaelstan:sample-workspace:saved-files:v1';
 
 export interface LoadResult {
 	/** Saved content by path; absent paths use their bundled content. */

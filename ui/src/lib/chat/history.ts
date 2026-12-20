@@ -124,7 +124,7 @@ export const CHAT_HISTORY_STORAGE_ERROR =
 	'Chat history could not be saved in this browser. This conversation stays in memory until you reload.';
 
 /** Common prefix of both per-mode history keys (cross-tab sync checks it). */
-export const CHAT_HISTORY_STORAGE_KEY_PREFIX = 'app-standards:sample-workspace:chat-history:';
+export const CHAT_HISTORY_STORAGE_KEY_PREFIX = 'vaelstan:sample-workspace:chat-history:';
 
 function historyKey(mode: ChatHistoryMode): string {
 	// Storage-key suffix is deliberately independent of the envelope
@@ -137,9 +137,9 @@ function historyKey(mode: ChatHistoryMode): string {
  * a shared read-modify-write. The legacy shared key is read-only
  * migration input; new writes go only to the per-mode key.
  */
-export const CHAT_HISTORY_CHOICE_KEY_PREFIX = 'app-standards:sample-workspace:chat-history-choice:';
+export const CHAT_HISTORY_CHOICE_KEY_PREFIX = 'vaelstan:sample-workspace:chat-history-choice:';
 /** Legacy shared choice key (read-only migration fallback). */
-export const CHAT_HISTORY_CHOICE_KEY = 'app-standards:sample-workspace:chat-history-choice:v1';
+export const CHAT_HISTORY_CHOICE_KEY = 'vaelstan:sample-workspace:chat-history-choice:v1';
 const LEGACY_CHOICE_KEY = CHAT_HISTORY_CHOICE_KEY;
 
 /** Storage key for one mode's save/private choice. */

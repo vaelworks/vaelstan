@@ -19,12 +19,12 @@ function record(overrides: Partial<LogRecord> = {}): LogRecord {
 		seq: 1,
 		tsMs: 1_766_000_000_000,
 		level: 'info',
-		target: 'app_standards_server::provider',
+		target: 'vaelstan_server::provider',
 		message: 'Chat turn finished',
 		fields: { outcome: 'ok' },
 		traceId: 'a'.repeat(32),
 		segments: [{ text: 'Chat turn finished', fg: null, bold: false, dim: false, italic: false }],
-		line: '1766000000000 INFO app_standards_server::provider Chat turn finished outcome=ok',
+		line: '1766000000000 INFO vaelstan_server::provider Chat turn finished outcome=ok',
 		...overrides
 	};
 }
@@ -100,7 +100,7 @@ describe('log stream parsing and sanitizing', () => {
 	it('formats times and plain lines without escapes', () => {
 		expect(formatLogTime(1_766_000_000_000)).toMatch(/^\d{2}:\d{2}:\d{2}\.\d{3}$/);
 		expect(formatLogTime(-1)).toBe('');
-		expect(plainLogLine(record())).toContain('INFO app_standards_server::provider');
+		expect(plainLogLine(record())).toContain('INFO vaelstan_server::provider');
 		expect(plainLogLine(record({ line: 'plain\u001b[31mred' }))).not.toContain('\u001b');
 	});
 
@@ -462,7 +462,7 @@ describe('LogDock', () => {
 					segments: [
 						{ text: 'Chat turn failed', fg: '#d97706', bold: true, dim: false, italic: false }
 					],
-					line: '1766000000005 ERROR app_standards_server::provider Chat turn failed outcome=provider_error'
+					line: '1766000000005 ERROR vaelstan_server::provider Chat turn failed outcome=provider_error'
 				})
 			}
 		];
@@ -513,7 +513,7 @@ describe('LogDock', () => {
 		await fireEvent.click(screen.getByRole('button', { name: /Copy/ }));
 		expect(writeText).toHaveBeenCalledTimes(1);
 		const copied = String(writeText.mock.calls[0][0]);
-		expect(copied).toContain('INFO app_standards_server::provider Chat turn finished');
+		expect(copied).toContain('INFO vaelstan_server::provider Chat turn finished');
 		expect(copied).toContain('missing seq 2–4');
 		expect(copied).not.toContain('\u001b');
 

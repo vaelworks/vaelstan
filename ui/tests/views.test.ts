@@ -151,7 +151,7 @@ describe('local activity log', () => {
 
 describe('static-mode views', () => {
 	beforeEach(() => {
-		localStorage.setItem('app-standards:sample-workspace:editor-engine:v1', 'textarea');
+		localStorage.setItem('vaelstan:sample-workspace:editor-engine:v1', 'textarea');
 	});
 	afterEach(() => {
 		cleanup();
@@ -277,7 +277,7 @@ describe('static-mode views', () => {
 		expect(await screen.findByText(/Search is literal/, undefined, { timeout: 5000 })).toBeTruthy();
 		expect(fetchFn).not.toHaveBeenCalled();
 		// Nothing was saved: the before-saving choice has not been made.
-		expect(localStorage.getItem('app-standards:sample-workspace:chat-history:local:v1')).toBeNull();
+		expect(localStorage.getItem('vaelstan:sample-workspace:chat-history:local:v1')).toBeNull();
 	});
 
 	it('static diagnostics derive honest local counts only', () => {

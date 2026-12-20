@@ -419,7 +419,7 @@ describe('calendar sample data and draft validation', () => {
 			id: string;
 			tokens: Record<string, string>;
 		}
-		const builtins = join(process.cwd(), '../app-standards-themes/src/builtins');
+		const builtins = join(process.cwd(), '../vaelstan-themes/src/builtins');
 		const loadThemes = (dir: string, keep: (f: string) => boolean): ThemeFile[] =>
 			readdirSync(dir)
 				.filter(keep)

@@ -1,0 +1,722 @@
+{
+  "version": 2,
+  "storageKey": "vaelstan:sample-workspace:theme-preference:v2",
+  "legacyStorageKey": "vaelstan:sample-workspace:theme-preference:v1",
+  "personalSettingsStorageKey": "vaelstan:sample-workspace:personal-settings:v1",
+  "system": {
+    "preference": "system",
+    "dark": "obsidian-amethyst",
+    "light": "alabaster-amethyst"
+  },
+  "migration": {
+    "legacySkins": {
+      "winter-yuletide": "winter-yuletide",
+      "halloween": "halloween",
+      "st-patricks": "st-patricks",
+      "spring-easter": "spring-easter",
+      "storybook": "storybook",
+      "pixel-chronicle": "pixel-chronicle"
+    },
+    "highContrastThemeIds": ["high-contrast-dark", "high-contrast-light"]
+  },
+  "groups": [
+    {"id": "vaeljs", "label": "VaelJS", "order": 0},
+    {"id": "bright", "label": "Bright", "order": 1},
+    {"id": "muted", "label": "Muted", "order": 2},
+    {"id": "classic", "label": "Classic", "order": 3},
+    {"id": "contrast", "label": "Contrast", "order": 4},
+    {"id": "expressive", "label": "Expressive", "order": 5}
+  ],
+  "prepaintModes": {
+    "alabaster-amethyst": "light",
+    "alabaster-cobalt": "light",
+    "alabaster-creme": "light",
+    "alabaster-silver": "light",
+    "basic-black": "dark",
+    "basic-white": "light",
+    "catppuccin-frappe": "dark",
+    "catppuccin-latte": "light",
+    "catppuccin-macchiato": "dark",
+    "catppuccin-mocha": "dark",
+    "fantasy-christmas": "dark",
+    "halloween": "dark",
+    "high-contrast-dark": "dark",
+    "high-contrast-light": "light",
+    "jade-citadel": "dark",
+    "jade-scroll": "light",
+    "midnight-cobalt": "dark",
+    "obsidian-amethyst": "dark",
+    "obsidian-silver": "dark",
+    "obsidian-slate": "dark",
+    "omarchy-anduril-bluechip": "dark",
+    "omarchy-ethereal": "dark",
+    "omarchy-everforest": "dark",
+    "omarchy-flexoki-light": "light",
+    "omarchy-gruvbox": "dark",
+    "omarchy-hackerman": "dark",
+    "omarchy-jade-horse": "dark",
+    "omarchy-kanagawa": "dark",
+    "omarchy-last-horizon": "dark",
+    "omarchy-lumon": "dark",
+    "omarchy-lupine": "light",
+    "omarchy-matte-black": "dark",
+    "omarchy-miasma": "dark",
+    "omarchy-nord": "dark",
+    "omarchy-retro-82": "dark",
+    "omarchy-ristretto": "dark",
+    "omarchy-rose-pine": "light",
+    "omarchy-solitude": "dark",
+    "omarchy-starship": "dark",
+    "omarchy-tokyo-night": "dark",
+    "omarchy-vantablack": "dark",
+    "omarchy-white": "light",
+    "osaka-jade": "dark",
+    "pixel-chronicle": "dark",
+    "shades-of-jade": "dark",
+    "spring-easter": "light",
+    "st-patricks": "light",
+    "storybook": "dark",
+    "vercel": "dark",
+    "vercel-light": "light",
+    "white-christmas": "light",
+    "winter-yuletide": "dark"
+  },
+  "themes": [
+    {
+      "id": "system",
+      "label": "System",
+      "mode": null,
+      "group": null,
+      "order": -1,
+      "swatches": [
+        {"name": "Dark canvas", "value": "#101012"},
+        {"name": "Light canvas", "value": "#F8F8FA"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "shades-of-jade",
+      "label": "Shades of Jade",
+      "mode": "dark",
+      "group": "vaeljs",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#040C08"},
+        {"name": "Surface", "value": "#0A1912"},
+        {"name": "Accent", "value": "#6CE8A5"}
+      ]
+    },
+    {
+      "id": "osaka-jade",
+      "label": "Osaka Jade",
+      "mode": "dark",
+      "group": "vaeljs",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#0B1914"},
+        {"name": "Surface", "value": "#13261F"},
+        {"name": "Accent", "value": "#4CC38A"}
+      ]
+    },
+    {
+      "id": "jade-citadel",
+      "label": "Jade Citadel",
+      "mode": "dark",
+      "group": "vaeljs",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#120E18"},
+        {"name": "Surface", "value": "#1C1626"},
+        {"name": "Accent", "value": "#42C288"}
+      ]
+    },
+    {
+      "id": "jade-scroll",
+      "label": "Jade Scroll",
+      "mode": "light",
+      "group": "vaeljs",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#F6F3EA"},
+        {"name": "Surface", "value": "#FBF9F2"},
+        {"name": "Accent", "value": "#0C6B4A"}
+      ]
+    },
+    {
+      "id": "midnight-cobalt",
+      "label": "Midnight Cobalt",
+      "mode": "dark",
+      "group": "bright",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#070D1F"},
+        {"name": "Surface", "value": "#0D1730"},
+        {"name": "Accent", "value": "#1D4ED8"}
+      ]
+    },
+    {
+      "id": "alabaster-cobalt",
+      "label": "Alabaster Cobalt",
+      "mode": "light",
+      "group": "bright",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#F2F5FF"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#1D4ED8"}
+      ]
+    },
+    {
+      "id": "basic-white",
+      "label": "Basic White",
+      "mode": "light",
+      "group": "bright",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#FFFFFF"},
+        {"name": "Surface", "value": "#FCFCFC"},
+        {"name": "Accent", "value": "#1D4ED8"}
+      ]
+    },
+    {
+      "id": "basic-black",
+      "label": "Basic Black",
+      "mode": "dark",
+      "group": "bright",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#000000"},
+        {"name": "Surface", "value": "#0D0D0F"},
+        {"name": "Accent", "value": "#FBBF24"}
+      ]
+    },
+    {
+      "id": "omarchy-tokyo-night",
+      "label": "Tokyo Night · Omarchy",
+      "mode": "dark",
+      "group": "bright",
+      "order": 4,
+      "swatches": [
+        {"name": "Canvas", "value": "#1A1B26"},
+        {"name": "Surface", "value": "#24283B"},
+        {"name": "Accent", "value": "#7AA2F7"}
+      ]
+    },
+    {
+      "id": "omarchy-starship",
+      "label": "Starship · Omarchy",
+      "mode": "dark",
+      "group": "bright",
+      "order": 5,
+      "swatches": [
+        {"name": "Canvas", "value": "#1C1C1E"},
+        {"name": "Surface", "value": "#2C2C2E"},
+        {"name": "Accent", "value": "#FF9F0A"}
+      ]
+    },
+    {
+      "id": "omarchy-anduril-bluechip",
+      "label": "Anduril Bluechip · Omarchy",
+      "mode": "dark",
+      "group": "bright",
+      "order": 6,
+      "swatches": [
+        {"name": "Canvas", "value": "#0A0B0C"},
+        {"name": "Surface", "value": "#1A1C1E"},
+        {"name": "Accent", "value": "#4D86FF"}
+      ]
+    },
+    {
+      "id": "omarchy-hackerman",
+      "label": "Hackerman · Omarchy",
+      "mode": "dark",
+      "group": "bright",
+      "order": 7,
+      "swatches": [
+        {"name": "Canvas", "value": "#0B0C16"},
+        {"name": "Surface", "value": "#151828"},
+        {"name": "Accent", "value": "#82FB9C"}
+      ]
+    },
+    {
+      "id": "omarchy-lumon",
+      "label": "Lumon · Omarchy",
+      "mode": "dark",
+      "group": "bright",
+      "order": 8,
+      "swatches": [
+        {"name": "Canvas", "value": "#16212D"},
+        {"name": "Surface", "value": "#1B2D40"},
+        {"name": "Accent", "value": "#8BB8EB"}
+      ]
+    },
+    {
+      "id": "omarchy-white",
+      "label": "White · Omarchy",
+      "mode": "light",
+      "group": "bright",
+      "order": 9,
+      "swatches": [
+        {"name": "Canvas", "value": "#FFFFFF"},
+        {"name": "Surface", "value": "#FCFCFC"},
+        {"name": "Accent", "value": "#686868"}
+      ]
+    },
+    {
+      "id": "obsidian-silver",
+      "label": "Obsidian Silver",
+      "mode": "dark",
+      "group": "muted",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#0D0F12"},
+        {"name": "Surface", "value": "#15181D"},
+        {"name": "Accent", "value": "#C7CDD6"}
+      ]
+    },
+    {
+      "id": "alabaster-silver",
+      "label": "Alabaster Silver",
+      "mode": "light",
+      "group": "muted",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#F4F5F7"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#475569"}
+      ]
+    },
+    {
+      "id": "obsidian-slate",
+      "label": "Obsidian Slate",
+      "mode": "dark",
+      "group": "muted",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#111419"},
+        {"name": "Surface", "value": "#171C22"},
+        {"name": "Accent", "value": "#7C8DA6"}
+      ]
+    },
+    {
+      "id": "alabaster-creme",
+      "label": "Alabaster Crème",
+      "mode": "light",
+      "group": "muted",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#F7F3EC"},
+        {"name": "Surface", "value": "#FFFBF4"},
+        {"name": "Accent", "value": "#5C5548"}
+      ]
+    },
+    {
+      "id": "catppuccin-mocha",
+      "label": "Catppuccin Mocha",
+      "mode": "dark",
+      "group": "muted",
+      "order": 4,
+      "swatches": [
+        {"name": "Canvas", "value": "#1E1E2E"},
+        {"name": "Surface", "value": "#313244"},
+        {"name": "Accent", "value": "#CBA6F7"}
+      ]
+    },
+    {
+      "id": "catppuccin-latte",
+      "label": "Catppuccin Latte",
+      "mode": "light",
+      "group": "muted",
+      "order": 5,
+      "swatches": [
+        {"name": "Canvas", "value": "#EFF1F5"},
+        {"name": "Surface", "value": "#FCFCFD"},
+        {"name": "Accent", "value": "#8635EF"}
+      ]
+    },
+    {
+      "id": "catppuccin-frappe",
+      "label": "Catppuccin Frappé",
+      "mode": "dark",
+      "group": "muted",
+      "order": 6,
+      "swatches": [
+        {"name": "Canvas", "value": "#303446"},
+        {"name": "Surface", "value": "#414559"},
+        {"name": "Accent", "value": "#CA9EE6"}
+      ]
+    },
+    {
+      "id": "catppuccin-macchiato",
+      "label": "Catppuccin Macchiato",
+      "mode": "dark",
+      "group": "muted",
+      "order": 7,
+      "swatches": [
+        {"name": "Canvas", "value": "#24273A"},
+        {"name": "Surface", "value": "#363A4F"},
+        {"name": "Accent", "value": "#C6A0F6"}
+      ]
+    },
+    {
+      "id": "omarchy-ethereal",
+      "label": "Ethereal · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 8,
+      "swatches": [
+        {"name": "Canvas", "value": "#060B1E"},
+        {"name": "Surface", "value": "#131A3A"},
+        {"name": "Accent", "value": "#7F84D9"}
+      ]
+    },
+    {
+      "id": "omarchy-flexoki-light",
+      "label": "Flexoki Light · Omarchy",
+      "mode": "light",
+      "group": "muted",
+      "order": 9,
+      "swatches": [
+        {"name": "Canvas", "value": "#FFFCF0"},
+        {"name": "Surface", "value": "#FFFEFA"},
+        {"name": "Accent", "value": "#205EA6"}
+      ]
+    },
+    {
+      "id": "omarchy-gruvbox",
+      "label": "Gruvbox · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 10,
+      "swatches": [
+        {"name": "Canvas", "value": "#282828"},
+        {"name": "Surface", "value": "#3C3836"},
+        {"name": "Accent", "value": "#86A59E"}
+      ]
+    },
+    {
+      "id": "omarchy-kanagawa",
+      "label": "Kanagawa · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 11,
+      "swatches": [
+        {"name": "Canvas", "value": "#1F1F28"},
+        {"name": "Surface", "value": "#223249"},
+        {"name": "Accent", "value": "#DCD7BA"}
+      ]
+    },
+    {
+      "id": "omarchy-last-horizon",
+      "label": "Last Horizon · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 12,
+      "swatches": [
+        {"name": "Canvas", "value": "#0C0B0C"},
+        {"name": "Surface", "value": "#191719"},
+        {"name": "Accent", "value": "#B59790"}
+      ]
+    },
+    {
+      "id": "omarchy-nord",
+      "label": "Nord · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 13,
+      "swatches": [
+        {"name": "Canvas", "value": "#2E3440"},
+        {"name": "Surface", "value": "#3B4252"},
+        {"name": "Accent", "value": "#81A1C1"}
+      ]
+    },
+    {
+      "id": "omarchy-ristretto",
+      "label": "Ristretto · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 14,
+      "swatches": [
+        {"name": "Canvas", "value": "#2C2525"},
+        {"name": "Surface", "value": "#3D2F2A"},
+        {"name": "Accent", "value": "#F38D70"}
+      ]
+    },
+    {
+      "id": "omarchy-rose-pine",
+      "label": "Rose Pine · Omarchy",
+      "mode": "light",
+      "group": "muted",
+      "order": 15,
+      "swatches": [
+        {"name": "Canvas", "value": "#FAF4ED"},
+        {"name": "Surface", "value": "#FEFDFB"},
+        {"name": "Accent", "value": "#4D6B8E"}
+      ]
+    },
+    {
+      "id": "omarchy-solitude",
+      "label": "Solitude · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 16,
+      "swatches": [
+        {"name": "Canvas", "value": "#101315"},
+        {"name": "Surface", "value": "#1B2023"},
+        {"name": "Accent", "value": "#858C91"}
+      ]
+    },
+    {
+      "id": "omarchy-lupine",
+      "label": "Lupine · Omarchy",
+      "mode": "light",
+      "group": "muted",
+      "order": 17,
+      "swatches": [
+        {"name": "Canvas", "value": "#FAFAFA"},
+        {"name": "Surface", "value": "#FCFCFC"},
+        {"name": "Accent", "value": "#275CEA"}
+      ]
+    },
+    {
+      "id": "omarchy-jade-horse",
+      "label": "Jade Horse · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 18,
+      "swatches": [
+        {"name": "Canvas", "value": "#142620"},
+        {"name": "Surface", "value": "#203B31"},
+        {"name": "Accent", "value": "#8BCBB1"}
+      ]
+    },
+    {
+      "id": "omarchy-everforest",
+      "label": "Everforest · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 19,
+      "swatches": [
+        {"name": "Canvas", "value": "#2D353B"},
+        {"name": "Surface", "value": "#343F44"},
+        {"name": "Accent", "value": "#7FBBA7"}
+      ]
+    },
+    {
+      "id": "omarchy-miasma",
+      "label": "Miasma · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 20,
+      "swatches": [
+        {"name": "Canvas", "value": "#222222"},
+        {"name": "Surface", "value": "#2C2C2C"},
+        {"name": "Accent", "value": "#869254"}
+      ]
+    },
+    {
+      "id": "omarchy-retro-82",
+      "label": "Retro 82 · Omarchy",
+      "mode": "dark",
+      "group": "muted",
+      "order": 21,
+      "swatches": [
+        {"name": "Canvas", "value": "#05182E"},
+        {"name": "Surface", "value": "#0A2540"},
+        {"name": "Accent", "value": "#FAA968"}
+      ]
+    },
+    {
+      "id": "obsidian-amethyst",
+      "label": "Obsidian Amethyst",
+      "mode": "dark",
+      "group": "classic",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#101012"},
+        {"name": "Surface", "value": "#17171B"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "alabaster-amethyst",
+      "label": "Alabaster Amethyst",
+      "mode": "light",
+      "group": "classic",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#F8F8FA"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "vercel",
+      "label": "Vercel",
+      "mode": "dark",
+      "group": "classic",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#0A0A0A"},
+        {"name": "Surface", "value": "#111111"},
+        {"name": "Accent", "value": "#FAF9F6"}
+      ]
+    },
+    {
+      "id": "vercel-light",
+      "label": "Vercel Light",
+      "mode": "light",
+      "group": "classic",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#FBFBFA"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#171717"}
+      ]
+    },
+    {
+      "id": "omarchy-matte-black",
+      "label": "Matte Black · Omarchy",
+      "mode": "dark",
+      "group": "classic",
+      "order": 4,
+      "swatches": [
+        {"name": "Canvas", "value": "#121212"},
+        {"name": "Surface", "value": "#1E1E1E"},
+        {"name": "Accent", "value": "#E68E0D"}
+      ]
+    },
+    {
+      "id": "omarchy-vantablack",
+      "label": "Vantablack · Omarchy",
+      "mode": "dark",
+      "group": "classic",
+      "order": 5,
+      "swatches": [
+        {"name": "Canvas", "value": "#000000"},
+        {"name": "Surface", "value": "#1A1A1A"},
+        {"name": "Accent", "value": "#8D8D8D"}
+      ]
+    },
+    {
+      "id": "high-contrast-dark",
+      "label": "High Contrast Dark",
+      "mode": "dark",
+      "group": "contrast",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#000000"},
+        {"name": "Surface", "value": "#050505"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "high-contrast-light",
+      "label": "High Contrast Light",
+      "mode": "light",
+      "group": "contrast",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#FFFFFF"},
+        {"name": "Surface", "value": "#FAFAFA"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "winter-yuletide",
+      "label": "Christmas",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#0C251D"},
+        {"name": "Surface", "value": "#123E2D"},
+        {"name": "Accent", "value": "#A0182D"}
+      ]
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#141315"},
+        {"name": "Surface", "value": "#1E1D20"},
+        {"name": "Accent", "value": "#DE7A26"}
+      ]
+    },
+    {
+      "id": "st-patricks",
+      "label": "St Patrick's",
+      "mode": "light",
+      "group": "expressive",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#F7F3E3"},
+        {"name": "Surface", "value": "#FFFCF0"},
+        {"name": "Accent", "value": "#37702A"}
+      ]
+    },
+    {
+      "id": "spring-easter",
+      "label": "Easter",
+      "mode": "light",
+      "group": "expressive",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#FBF6EE"},
+        {"name": "Surface", "value": "#FFFBF4"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "storybook",
+      "label": "Storybook",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 4,
+      "swatches": [
+        {"name": "Canvas", "value": "#17122E"},
+        {"name": "Surface", "value": "#211A3E"},
+        {"name": "Accent", "value": "#C9A44C"}
+      ]
+    },
+    {
+      "id": "pixel-chronicle",
+      "label": "Pixel Chronicle",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 5,
+      "swatches": [
+        {"name": "Canvas", "value": "#17141F"},
+        {"name": "Surface", "value": "#211B30"},
+        {"name": "Accent", "value": "#495BDB"}
+      ]
+    },
+    {
+      "id": "fantasy-christmas",
+      "label": "Fantasy Christmas",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 6,
+      "swatches": [
+        {"name": "Canvas", "value": "#0F1F18"},
+        {"name": "Surface", "value": "#1C2C23"},
+        {"name": "Accent", "value": "#A4133C"}
+      ]
+    },
+    {
+      "id": "white-christmas",
+      "label": "White Christmas",
+      "mode": "light",
+      "group": "expressive",
+      "order": 8,
+      "swatches": [
+        {"name": "Canvas", "value": "#FDFEFF"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#1B4F7A"}
+      ]
+    }
+  ]
+}

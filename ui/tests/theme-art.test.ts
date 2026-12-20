@@ -400,7 +400,7 @@ describe('follow-editor token contrast and artwork gating', () => {
 			type: '--vael-chart-3'
 		};
 		for (const id of ['fantasy-christmas', 'halloween', 'storybook']) {
-			const file = join(process.cwd(), '../app-standards-themes/src/builtins', `${id}.json`);
+			const file = join(process.cwd(), '../vaelstan-themes/src/builtins', `${id}.json`);
 			const parsed = JSON.parse(readFileSync(file, 'utf8')) as {
 				tokens: Record<string, string>;
 			};

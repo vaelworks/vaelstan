@@ -1,0 +1,332 @@
+{
+  "version": 2,
+  "storageKey": "vaelstan:sample-workspace:theme-preference:v2",
+  "legacyStorageKey": "vaelstan:sample-workspace:theme-preference:v1",
+  "personalSettingsStorageKey": "vaelstan:sample-workspace:personal-settings:v1",
+  "system": {
+    "preference": "system",
+    "dark": "obsidian-amethyst",
+    "light": "alabaster-amethyst"
+  },
+  "migration": {
+    "legacySkins": {
+      "winter-yuletide": "winter-yuletide",
+      "halloween": "halloween",
+      "st-patricks": "st-patricks",
+      "spring-easter": "spring-easter",
+      "storybook": "storybook",
+      "pixel-chronicle": "pixel-chronicle"
+    },
+    "highContrastThemeIds": ["high-contrast-dark", "high-contrast-light"]
+  },
+  "groups": [
+    {"id": "vaeljs", "label": "VaelJS", "order": 0},
+    {"id": "bright", "label": "Bright", "order": 1},
+    {"id": "muted", "label": "Muted", "order": 2},
+    {"id": "classic", "label": "Classic", "order": 3},
+    {"id": "contrast", "label": "Contrast", "order": 4},
+    {"id": "expressive", "label": "Expressive", "order": 5}
+  ],
+  "prepaintModes": {
+    "alabaster-amethyst": "light",
+    "alabaster-cobalt": "light",
+    "alabaster-creme": "light",
+    "alabaster-silver": "light",
+    "fantasy-christmas": "dark",
+    "halloween": "dark",
+    "high-contrast-dark": "dark",
+    "high-contrast-light": "light",
+    "jade-citadel": "dark",
+    "jade-scroll": "light",
+    "midnight-cobalt": "dark",
+    "obsidian-amethyst": "dark",
+    "obsidian-silver": "dark",
+    "obsidian-slate": "dark",
+    "osaka-jade": "dark",
+    "pixel-chronicle": "dark",
+    "shades-of-jade": "dark",
+    "spring-easter": "light",
+    "st-patricks": "light",
+    "storybook": "dark",
+    "vercel": "dark",
+    "winter-yuletide": "dark"
+  },
+  "themes": [
+    {
+      "id": "system",
+      "label": "System",
+      "mode": null,
+      "group": null,
+      "order": -1,
+      "swatches": [
+        {"name": "Dark canvas", "value": "#101012"},
+        {"name": "Light canvas", "value": "#F8F8FA"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "shades-of-jade",
+      "label": "Shades of Jade",
+      "mode": "dark",
+      "group": "vaeljs",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#040C08"},
+        {"name": "Surface", "value": "#0A1912"},
+        {"name": "Accent", "value": "#6CE8A5"}
+      ]
+    },
+    {
+      "id": "osaka-jade",
+      "label": "Osaka Jade",
+      "mode": "dark",
+      "group": "vaeljs",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#0B1914"},
+        {"name": "Surface", "value": "#13261F"},
+        {"name": "Accent", "value": "#4CC38A"}
+      ]
+    },
+    {
+      "id": "jade-citadel",
+      "label": "Jade Citadel",
+      "mode": "dark",
+      "group": "vaeljs",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#120E18"},
+        {"name": "Surface", "value": "#1C1626"},
+        {"name": "Accent", "value": "#42C288"}
+      ]
+    },
+    {
+      "id": "jade-scroll",
+      "label": "Jade Scroll",
+      "mode": "light",
+      "group": "vaeljs",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#F6F3EA"},
+        {"name": "Surface", "value": "#FBF9F2"},
+        {"name": "Accent", "value": "#0C6B4A"}
+      ]
+    },
+    {
+      "id": "midnight-cobalt",
+      "label": "Midnight Cobalt",
+      "mode": "dark",
+      "group": "bright",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#070D1F"},
+        {"name": "Surface", "value": "#0D1730"},
+        {"name": "Accent", "value": "#1D4ED8"}
+      ]
+    },
+    {
+      "id": "alabaster-cobalt",
+      "label": "Alabaster Cobalt",
+      "mode": "light",
+      "group": "bright",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#F2F5FF"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#1D4ED8"}
+      ]
+    },
+    {
+      "id": "obsidian-silver",
+      "label": "Obsidian Silver",
+      "mode": "dark",
+      "group": "muted",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#0D0F12"},
+        {"name": "Surface", "value": "#15181D"},
+        {"name": "Accent", "value": "#C7CDD6"}
+      ]
+    },
+    {
+      "id": "alabaster-silver",
+      "label": "Alabaster Silver",
+      "mode": "light",
+      "group": "muted",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#F4F5F7"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#475569"}
+      ]
+    },
+    {
+      "id": "obsidian-slate",
+      "label": "Obsidian Slate",
+      "mode": "dark",
+      "group": "muted",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#111419"},
+        {"name": "Surface", "value": "#171C22"},
+        {"name": "Accent", "value": "#7C8DA6"}
+      ]
+    },
+    {
+      "id": "alabaster-creme",
+      "label": "Alabaster Crème",
+      "mode": "light",
+      "group": "muted",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#F7F3EC"},
+        {"name": "Surface", "value": "#FFFBF4"},
+        {"name": "Accent", "value": "#5C5548"}
+      ]
+    },
+    {
+      "id": "obsidian-amethyst",
+      "label": "Obsidian Amethyst",
+      "mode": "dark",
+      "group": "classic",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#101012"},
+        {"name": "Surface", "value": "#17171B"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "alabaster-amethyst",
+      "label": "Alabaster Amethyst",
+      "mode": "light",
+      "group": "classic",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#F8F8FA"},
+        {"name": "Surface", "value": "#FFFFFF"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "vercel",
+      "label": "Vercel",
+      "mode": "dark",
+      "group": "classic",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#0A0A0A"},
+        {"name": "Surface", "value": "#111111"},
+        {"name": "Accent", "value": "#FAF9F6"}
+      ]
+    },
+    {
+      "id": "high-contrast-dark",
+      "label": "High Contrast Dark",
+      "mode": "dark",
+      "group": "contrast",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#000000"},
+        {"name": "Surface", "value": "#050505"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "high-contrast-light",
+      "label": "High Contrast Light",
+      "mode": "light",
+      "group": "contrast",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#FFFFFF"},
+        {"name": "Surface", "value": "#FAFAFA"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "winter-yuletide",
+      "label": "Christmas",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 0,
+      "swatches": [
+        {"name": "Canvas", "value": "#0C251D"},
+        {"name": "Surface", "value": "#123E2D"},
+        {"name": "Accent", "value": "#A0182D"}
+      ]
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 1,
+      "swatches": [
+        {"name": "Canvas", "value": "#141315"},
+        {"name": "Surface", "value": "#1E1D20"},
+        {"name": "Accent", "value": "#DE7A26"}
+      ]
+    },
+    {
+      "id": "st-patricks",
+      "label": "St Patrick's",
+      "mode": "light",
+      "group": "expressive",
+      "order": 2,
+      "swatches": [
+        {"name": "Canvas", "value": "#F7F3E3"},
+        {"name": "Surface", "value": "#FFFCF0"},
+        {"name": "Accent", "value": "#37702A"}
+      ]
+    },
+    {
+      "id": "spring-easter",
+      "label": "Easter",
+      "mode": "light",
+      "group": "expressive",
+      "order": 3,
+      "swatches": [
+        {"name": "Canvas", "value": "#FBF6EE"},
+        {"name": "Surface", "value": "#FFFBF4"},
+        {"name": "Accent", "value": "#6D28D9"}
+      ]
+    },
+    {
+      "id": "storybook",
+      "label": "Storybook",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 4,
+      "swatches": [
+        {"name": "Canvas", "value": "#17122E"},
+        {"name": "Surface", "value": "#211A3E"},
+        {"name": "Accent", "value": "#C9A44C"}
+      ]
+    },
+    {
+      "id": "pixel-chronicle",
+      "label": "Pixel Chronicle",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 5,
+      "swatches": [
+        {"name": "Canvas", "value": "#17141F"},
+        {"name": "Surface", "value": "#211B30"},
+        {"name": "Accent", "value": "#495BDB"}
+      ]
+    },
+    {
+      "id": "fantasy-christmas",
+      "label": "Fantasy Christmas",
+      "mode": "dark",
+      "group": "expressive",
+      "order": 6,
+      "swatches": [
+        {"name": "Canvas", "value": "#0F1F18"},
+        {"name": "Surface", "value": "#1C2C23"},
+        {"name": "Accent", "value": "#A4133C"}
+      ]
+    }
+  ]
+}

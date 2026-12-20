@@ -266,9 +266,8 @@
 				<div class="space-y-1 py-2 text-sm text-muted-foreground">
 					<p>{controller.errorMessage ?? 'Metrics are not enabled on this server.'}</p>
 					<p>
-						Restart the server with APP_STANDARDS_OBS_ENABLED=1 and
-						APP_STANDARDS_OBS_METRICS_ENABLED=1, and set APP_STANDARDS_OBS_METRICS_DB to a database
-						file path.
+						Restart the server with VAELSTAN_OBS_ENABLED=1 and VAELSTAN_OBS_METRICS_ENABLED=1, and
+						set VAELSTAN_OBS_METRICS_DB to a database file path.
 					</p>
 				</div>
 			{:else if payload === null}

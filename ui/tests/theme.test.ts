@@ -153,11 +153,9 @@ describe('theme preferences', () => {
 	});
 
 	it('persists the preference and defaults unknown values to system', () => {
-		expect(THEME_STORAGE_KEY).toBe('app-standards:sample-workspace:theme-preference:v2');
-		expect(THEME_LEGACY_STORAGE_KEY).toBe('app-standards:sample-workspace:theme-preference:v1');
-		expect(PERSONAL_SETTINGS_STORAGE_KEY).toBe(
-			'app-standards:sample-workspace:personal-settings:v1'
-		);
+		expect(THEME_STORAGE_KEY).toBe('vaelstan:sample-workspace:theme-preference:v2');
+		expect(THEME_LEGACY_STORAGE_KEY).toBe('vaelstan:sample-workspace:theme-preference:v1');
+		expect(PERSONAL_SETTINGS_STORAGE_KEY).toBe('vaelstan:sample-workspace:personal-settings:v1');
 		expect(readThemePreference()).toBe('system');
 		storeThemePreference('high-contrast-light');
 		expect(readThemePreference()).toBe('high-contrast-light');
@@ -168,7 +166,7 @@ describe('theme preferences', () => {
 	it('ships the generated prepaint script with no hand-copied mode map in the template', () => {
 		const shipped = readFileSync(join(process.cwd(), 'static/theme-prepaint.js'), 'utf8');
 		const canonical = readFileSync(
-			join(process.cwd(), '../app-standards-themes/src/builtins/prepaint-extended.js'),
+			join(process.cwd(), '../vaelstan-themes/src/builtins/prepaint-extended.js'),
 			'utf8'
 		);
 		expect(shipped).toBe(canonical);

@@ -1,9 +1,9 @@
 {
 	"schema_version": 3,
-	"title": "app-standards local avatar portraits (Astra originals)",
+	"title": "vaelstan local avatar portraits (Astra originals)",
 	"license": {
 		"name": "Project originals for this repository",
-		"copyright": "Original portraits created for the app-standards sample",
+		"copyright": "Original portraits created for the vaelstan sample",
 		"note": "These 28 portraits are individual crops from supplied artwork sheets directed by Astra (4x4, 2x2 goblin and 3x3 Viking sheets) — see avatars-party-v1/NOTICE.txt; no official or franchise branding is claimed for them. The earlier v2 and legacy portrait packs are retired and no longer ship; stored choices made with them migrate to successor portraits in code (see avatars.ts).",
 		"file": "NOTICE.txt"
 	},

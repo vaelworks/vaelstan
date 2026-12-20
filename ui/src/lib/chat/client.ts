@@ -197,7 +197,7 @@ export async function streamChatTurn(options: StreamChatTurnOptions): Promise<st
 		if (isAbortError(error)) throw error;
 		throw new ChatApiError(
 			'unreachable',
-			'The local chat server is not reachable. Is `app-standards-server` running?'
+			'The local chat server is not reachable. Is `vaelstan-server` running?'
 		);
 	}
 
@@ -309,7 +309,7 @@ async function preStreamError(response: Response): Promise<ChatApiError> {
 	return new ChatApiError(
 		'http_error',
 		response.status === 404
-			? 'The local server was not found at this origin (status 404). Start `app-standards-server` and serve this build through it, or use the static preview build.'
+			? 'The local server was not found at this origin (status 404). Start `vaelstan-server` and serve this build through it, or use the static preview build.'
 			: `The local chat server responded with status ${response.status}.`
 	);
 }

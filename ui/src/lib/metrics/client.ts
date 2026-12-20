@@ -285,7 +285,7 @@ async function metricsError(response: Response): Promise<MetricsApiError> {
 	return new MetricsApiError(
 		'http_error',
 		response.status === 404
-			? 'The local server was not found at this origin (status 404). Start `app-standards-server` and serve this build through it, or use the static preview build.'
+			? 'The local server was not found at this origin (status 404). Start `vaelstan-server` and serve this build through it, or use the static preview build.'
 			: `The local server responded with status ${response.status}.`
 	);
 }
@@ -313,7 +313,7 @@ export async function fetchMetrics(
 		if (isAbortError(error)) throw error;
 		throw new MetricsApiError(
 			'unreachable',
-			'The local metrics server is not reachable. Is `app-standards-server` running?'
+			'The local metrics server is not reachable. Is `vaelstan-server` running?'
 		);
 	}
 	if (!response.ok) throw await metricsError(response);

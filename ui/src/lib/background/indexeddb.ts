@@ -36,7 +36,7 @@ export type BackgroundLoadResult =
 /** Save/delete outcome. */
 export type BackgroundWriteResult = { ok: true } | { ok: false; unavailable: boolean };
 
-const DATABASE_NAME = 'app-standards-personal-background';
+const DATABASE_NAME = 'vaelstan-personal-background';
 const DATABASE_VERSION = 1;
 const STORE_NAME = 'backgrounds';
 

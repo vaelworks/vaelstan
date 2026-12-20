@@ -73,4 +73,4 @@ export interface AppShellContext {
 }
 
 /** Context key for {@link AppShellContext}. */
-export const APP_SHELL_CONTEXT = Symbol('app-standards-shell');
+export const APP_SHELL_CONTEXT = Symbol('vaelstan-shell');

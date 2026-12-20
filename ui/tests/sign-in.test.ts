@@ -311,7 +311,7 @@ describe('local fictional sign-in demo', () => {
 			throw new Error('sign-in demo must not fetch');
 		});
 		vi.stubGlobal('fetch', fetchFn);
-		localStorage.setItem('app-standards:sample-workspace:personal-settings:v1', 'sentinel');
+		localStorage.setItem('vaelstan:sample-workspace:personal-settings:v1', 'sentinel');
 		const before = storedFingerprints();
 
 		const { container } = renderSignIn(30);

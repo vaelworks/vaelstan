@@ -497,7 +497,7 @@ export class ChatController {
 	// -- coordination primitives ---------------------------------------------
 
 	#lockName(): string {
-		return `app-standards-chat-history:${this.mode}`;
+		return `vaelstan-chat-history:${this.mode}`;
 	}
 
 	/** Enter fail-closed memory-only mode and explain it in the UI. */

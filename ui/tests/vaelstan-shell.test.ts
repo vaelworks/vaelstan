@@ -8,7 +8,7 @@ import { themeStructureId } from '#lib/theme-structure.js';
  * the optional details inspector. Sample file contents, storage keys for
  * existing state, and crate identity are unchanged by the rename.
  */
-const NAV_COLLAPSED_KEY = 'app-standards:sample-workspace:nav-collapsed:v1';
+const NAV_COLLAPSED_KEY = 'vaelstan:sample-workspace:nav-collapsed:v1';
 
 function renderShell(pathname = '/'): ReturnType<typeof render> {
 	return render(AppShell, { props: { pathname, mode: 'static' as const } });
@@ -16,7 +16,7 @@ function renderShell(pathname = '/'): ReturnType<typeof render> {
 
 describe('Vaelstan shell', () => {
 	beforeEach(() => {
-		localStorage.setItem('app-standards:sample-workspace:editor-engine:v1', 'textarea');
+		localStorage.setItem('vaelstan:sample-workspace:editor-engine:v1', 'textarea');
 	});
 
 	afterEach(() => {

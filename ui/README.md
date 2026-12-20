@@ -1,4 +1,4 @@
-# app-standards web UI
+# vaelstan web UI
 
 First web slice of the reference app: a searchable sample workspace with
 editable files and live theme switching, built with SvelteKit as separate
@@ -23,8 +23,8 @@ Which artifact you built decides whether a backend exists at all (the
 header shows a mode indicator for the build you are running):
 
 - **Server build** (`pnpm build`, the default): chat, server logs, and
-  diagnostics use the same-origin `app-standards-server` APIs. Run the
-  backend (see `../app-standards-server/README.md`) and open the UI
+  diagnostics use the same-origin `vaelstan-server` APIs. Run the
+  backend (see `../vaelstan-server/README.md`) and open the UI
   through it. Chat sends only the typed text to the loopback server on
   the same origin; workspace files are never shared automatically.
 - **Static build** (`pnpm build:static`, and `pnpm dev`): a preview for
@@ -40,14 +40,14 @@ header shows a mode indicator for the build you are running):
 ```sh
 pnpm install
 pnpm dev          # static-mode dev server at http://localhost:4187 (browser-local views)
-pnpm build        # server-mode build in build/ (for app-standards-server)
+pnpm build        # server-mode build in build/ (for vaelstan-server)
 pnpm build:static # static-mode build in build/ (preview/static host; no backend requests)
 pnpm check        # svelte-check
 pnpm lint         # prettier + eslint + zero-cyan gate
 pnpm test         # vitest (unit, component, axe, zero-cyan)
 ```
 
-`APP_STANDARDS_BACKEND_MODE` is validated at build time (`server`,
+`VAELSTAN_BACKEND_MODE` is validated at build time (`server`,
 `static`, or unset = server); an unknown value fails the build. The mode
 is never probed at runtime — a static artifact simply never calls
 `/api/*`. Serving the wrong artifact is visible from the header mode
@@ -70,7 +70,7 @@ location ~* \.[a-z0-9]+$ { try_files $uri =404; }
 location / { try_files $uri $uri.html $uri/index.html /index.html; }
 ```
 
-`app-standards-server` already follows the same rules with no server
+`vaelstan-server` already follows the same rules with no server
 changes: extensionless view paths fall back to `index.html`, `/api/*`
 is never swallowed, and missing assets stay 404. A `favicon.ico` built
 from the app icon ships in `static/`, so `/favicon.ico` resolves in
@@ -312,7 +312,7 @@ every build instead of 404ing.
   seasonal motion everywhere, on top of the data/forced-color gates)
   and status-bar visibility (hidden keeps screen-reader text) —
   persisted under its own browser-local key
-  (`app-standards:sample-workspace:app-settings:v1`), independent of
+  (`vaelstan:sample-workspace:app-settings:v1`), independent of
   profile, theme, and route. Personal settings and the read-only
   defaults preview stay in the account menu.
   **Personal settings** (sheet) covers appearance
@@ -491,8 +491,8 @@ every build instead of 404ing.
   the 6 KiB gzip limit (Christmas, the richest, is 5,250 bytes).
 - Logs view (`/logs`): in the server build, the full-height log dock
   tails the local server's opt-in application log
-  stream when the server enables it (`APP_STANDARDS_OBS_ENABLED=1`, see
-  `../app-standards-server/README.md`) and says so plainly when it does
+  stream when the server enables it (`VAELSTAN_OBS_ENABLED=1`, see
+  `../vaelstan-server/README.md`) and says so plainly when it does
   not — controls are disabled, not placeholders. Lines are preformatted,
   selectable JetBrains Mono showing local time, severity, source, and
   the sanitized message/fields; server-styled segments (bold/truecolor)
@@ -519,8 +519,8 @@ every build instead of 404ing.
 - Diagnostics view (`/diagnostics`): in the server build, reads
   the local server's opt-in persisted metrics
   (`GET /api/observability/metrics`, behind
-  `APP_STANDARDS_OBS_METRICS_ENABLED=1` plus an explicit
-  `APP_STANDARDS_OBS_METRICS_DB`, see `../app-standards-server/README.md`)
+  `VAELSTAN_OBS_METRICS_ENABLED=1` plus an explicit
+  `VAELSTAN_OBS_METRICS_DB`, see `../vaelstan-server/README.md`)
   and says so plainly when they are not enabled. A lightweight toolbar
   (range select: last hour / 6 hours / 24 hours / 7 days, Refresh,
   last-refreshed time) heads an aligned summary table (metric, attributes,
@@ -730,7 +730,7 @@ editing — the dashboard opts in via `data-vael-save-scope` /
 `data-vael-save-action` for the shell's capture-phase save routing,
 which owns repeat/IME/modal behaviour) persists the editing copy; **Cancel** discards it. Storage is
 browser-local only under the dedicated key
-`app-standards:dashboard:v1`, and the page says so.
+`vaelstan:dashboard:v1`, and the page says so.
 
 YAML v1 is data only (see `src/lib/dashboard/README.md` for the full
 contract: exact root keys, per-kind settings with defaults, 64 KiB /
@@ -750,7 +750,7 @@ the surface stays browser-local and labelled as such.
 ## Themes and components
 
 Colours come from the shared Astra theme sheet, imported directly at
-build time from `../app-standards-themes/src/builtins/generated.css`
+build time from `../vaelstan-themes/src/builtins/generated.css`
 (no palette copy in this app). shadcn-svelte semantic tokens in
 `src/app.css` are bound to the `--vael-*` tokens, and generic controls
 (tabs, select, sheet, dialog, command, input-group, buttons, inputs, tables) are

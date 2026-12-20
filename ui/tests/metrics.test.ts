@@ -442,7 +442,7 @@ describe('MetricsView', () => {
 		controller.errorMessage = 'Metrics are not enabled on this server.';
 		render(MetricsView, { props: { controller, onBack: () => undefined } });
 		expect(screen.getByText('Metrics are not enabled on this server.')).toBeTruthy();
-		expect(screen.getByText(/APP_STANDARDS_OBS_METRICS_DB/)).toBeTruthy();
+		expect(screen.getByText(/VAELSTAN_OBS_METRICS_DB/)).toBeTruthy();
 	});
 
 	it('has no axe violations', async () => {

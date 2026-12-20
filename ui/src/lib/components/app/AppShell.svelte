@@ -248,7 +248,7 @@
 	let navSheetOpen = $state(false);
 	/** Primary rail collapsed to icons; persisted across visits (new key,
 	    existing storage keys unchanged). Narrow windows start collapsed. */
-	const NAV_COLLAPSED_STORAGE_KEY = 'app-standards:sample-workspace:nav-collapsed:v1';
+	const NAV_COLLAPSED_STORAGE_KEY = 'vaelstan:sample-workspace:nav-collapsed:v1';
 	function readNavCollapsed(): boolean {
 		try {
 			const stored = localStorage.getItem(NAV_COLLAPSED_STORAGE_KEY);

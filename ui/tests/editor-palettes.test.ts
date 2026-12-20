@@ -341,7 +341,7 @@ describe('editor palette preference and resolution', () => {
 	});
 
 	it('persists the preference and defaults unknown values to follow', () => {
-		expect(EDITOR_PALETTE_STORAGE_KEY).toBe('app-standards:sample-workspace:editor-palette:v1');
+		expect(EDITOR_PALETTE_STORAGE_KEY).toBe('vaelstan:sample-workspace:editor-palette:v1');
 		expect(EDITOR_PALETTE_FOLLOW).toBe('follow');
 		expect(readEditorPalettePreference()).toBe('follow');
 		storeEditorPalettePreference('catppuccin-mocha');

@@ -468,9 +468,7 @@ describe('personal settings', () => {
 		expect(persistPersonalSettings(edited)).toBeNull();
 		const reloaded = loadPersonalSettings();
 		expect(reloaded.settings).toEqual(edited);
-		expect(PERSONAL_SETTINGS_STORAGE_KEY).toBe(
-			'app-standards:sample-workspace:personal-settings:v1'
-		);
+		expect(PERSONAL_SETTINGS_STORAGE_KEY).toBe('vaelstan:sample-workspace:personal-settings:v1');
 		// A party portrait override round-trips through storage unchanged.
 		const withParty = { ...edited, avatarOverride: 'party-sky-pirate' };
 		expect(persistPersonalSettings(withParty)).toBeNull();

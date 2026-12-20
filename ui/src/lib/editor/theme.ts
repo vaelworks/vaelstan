@@ -2,7 +2,7 @@
  * Independent editor syntax palettes for CodeMirror and Monaco.
  *
  * This registry is deliberately independent of the 31-token
- * application theme schema (`--vael-*` in `app-standards-themes`):
+ * application theme schema (`--vael-*` in `vaelstan-themes`):
  * an editor palette carries its own editor surfaces (background,
  * gutter, active line, selection, caret, find-match) and its own
  * syntax token colours, so choosing one never changes the
@@ -130,7 +130,7 @@ export const EDITOR_PALETTE_FOLLOW = 'follow';
 export type EditorPalettePreference = string;
 
 /** localStorage key for the editor palette preference. */
-export const EDITOR_PALETTE_STORAGE_KEY = 'app-standards:sample-workspace:editor-palette:v1';
+export const EDITOR_PALETTE_STORAGE_KEY = 'vaelstan:sample-workspace:editor-palette:v1';
 
 const rawPalettes = palettesData as unknown as { version: number; palettes: RawPaletteEntry[] };
 

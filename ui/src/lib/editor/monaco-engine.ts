@@ -502,7 +502,7 @@ interface ModelEntry {
 }
 
 /** URI prefix for oversized editing models (never resolvable to a worker model). */
-const OVERSIZED_URI_PREFIX = 'inmemory://app-standards-oversized/';
+const OVERSIZED_URI_PREFIX = 'inmemory://vaelstan-oversized/';
 
 /** Monaco-backed `EditorHandle` with per-path model caching. */
 export class MonacoEngine implements EditorHandle {

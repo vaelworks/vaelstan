@@ -1,14 +1,14 @@
 [workspace]
 resolver = "3"
 # The themes CLI stays the bare-`cargo run` binary (`cargo run --locked -- themes …`);
-# the server binary is always invoked explicitly (`-p app-standards-server`).
-default-members = ["app-standards-cli"]
+# the server binary is always invoked explicitly (`-p vaelstan-server`).
+default-members = ["vaelstan-cli"]
 members = [
-    "app-standards-themes",
-    "app-standards-cli",
-    "app-standards-server",
-    "app-standards-command",
-    "app-standards-shell-env",
+    "vaelstan-themes",
+    "vaelstan-cli",
+    "vaelstan-server",
+    "vaelstan-command",
+    "vaelstan-shell-env",
 ]
 
 [workspace.package]

@@ -13,10 +13,10 @@
  * document. A registry test in `tests/editor-schema.test.ts` walks the
  * schema and fails if an external reference ever appears.
  */
-export const SCHEMA_URI = 'inmemory://app-standards/schemas/workspace.schema.json';
+export const SCHEMA_URI = 'inmemory://vaelstan/schemas/workspace.schema.json';
 
 /** Document URI scheme for workspace files handed to the services. */
-export const DOCUMENT_URI_PREFIX = 'inmemory://app-standards/';
+export const DOCUMENT_URI_PREFIX = 'inmemory://vaelstan/';
 
 /** The two formats the shared schema understands. */
 export type SchemaFormat = 'json' | 'yaml';

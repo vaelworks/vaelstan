@@ -6,8 +6,8 @@ import {
 	persistAppSettings
 } from '#lib/app-settings.svelte.js';
 
-const KEY = 'app-standards:sample-workspace:app-settings:v1';
-const PERSONAL_KEY = 'app-standards:sample-workspace:personal-settings:v1';
+const KEY = 'vaelstan:sample-workspace:app-settings:v1';
+const PERSONAL_KEY = 'vaelstan:sample-workspace:personal-settings:v1';
 
 describe('app-wide settings', () => {
 	afterEach(() => localStorage.clear());

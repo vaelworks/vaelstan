@@ -18,7 +18,7 @@ import {
 } from './client.js';
 
 /** Storage key for the local activity log. */
-export const ACTIVITY_STORAGE_KEY = 'app-standards:sample-workspace:local-activity:v1';
+export const ACTIVITY_STORAGE_KEY = 'vaelstan:sample-workspace:local-activity:v1';
 
 /** Maximum retained entries (oldest dropped first). */
 export const MAX_ACTIVITY_ENTRIES = 512;

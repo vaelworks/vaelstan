@@ -17,8 +17,8 @@ import {
 import { splitMessageSegments } from '#lib/chat/render.js';
 
 const CONVERSATION = 'chat_0123456789abcdef0123456789abcdef';
-const SERVER_KEY = 'app-standards:sample-workspace:chat-history:server:v1';
-const LOCAL_KEY = 'app-standards:sample-workspace:chat-history:local:v1';
+const SERVER_KEY = 'vaelstan:sample-workspace:chat-history:server:v1';
+const LOCAL_KEY = 'vaelstan:sample-workspace:chat-history:local:v1';
 
 function sseEvent(kind: 'delta' | 'done' | 'error', seq: number, extra: object = {}): string {
 	return `event: ${kind}\ndata: ${JSON.stringify({ conversation: CONVERSATION, turn_id: 't1', seq, kind, ...extra })}\n\n`;

@@ -19,7 +19,7 @@ import { THEME_OPTIONS } from '#lib/theme.js';
  * exercised with real dispatched events targeted at the focused
  * element, exactly as a browser delivers them.
  */
-const SAVED_KEY = 'app-standards:sample-workspace:saved-files:v1';
+const SAVED_KEY = 'vaelstan:sample-workspace:saved-files:v1';
 
 function dispatchKey(
 	target: Element,
@@ -130,7 +130,7 @@ describe('shortcut matching (pure)', () => {
 
 describe('shell keyboard routing', () => {
 	beforeEach(() => {
-		localStorage.setItem('app-standards:sample-workspace:editor-engine:v1', 'textarea');
+		localStorage.setItem('vaelstan:sample-workspace:editor-engine:v1', 'textarea');
 	});
 
 	afterEach(() => {

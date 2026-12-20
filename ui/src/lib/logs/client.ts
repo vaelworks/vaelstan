@@ -82,7 +82,7 @@ export class LogsApiError extends Error {
  * which is terminal — retrying can never mint a session into existence.
  */
 export const BACKEND_NOT_FOUND_MESSAGE =
-	'The local server was not found at this origin (status 404). Start `app-standards-server` and serve this build through it, or use the static preview build.';
+	'The local server was not found at this origin (status 404). Start `vaelstan-server` and serve this build through it, or use the static preview build.';
 
 const CAPTURE_LEVELS = new Set<string>(['off', 'error', 'warn', 'info', 'debug', 'trace']);
 const RECORD_LEVELS = new Set<string>(['error', 'warn', 'info', 'debug', 'trace']);
@@ -380,7 +380,7 @@ export async function mintLogSession(fetchFn: typeof fetch = fetch): Promise<voi
 		if (isAbortError(error)) throw error;
 		throw new LogsApiError(
 			'unreachable',
-			'The local log server is not reachable. Is `app-standards-server` running?'
+			'The local log server is not reachable. Is `vaelstan-server` running?'
 		);
 	}
 	if (!response.ok) throw await observabilityError(response);
@@ -401,7 +401,7 @@ export async function fetchLogStatus(
 		if (isAbortError(error)) throw error;
 		throw new LogsApiError(
 			'unreachable',
-			'The local log server is not reachable. Is `app-standards-server` running?'
+			'The local log server is not reachable. Is `vaelstan-server` running?'
 		);
 	}
 	if (!response.ok) throw await observabilityError(response);
@@ -434,7 +434,7 @@ export async function setLogCaptureLevel(
 		if (isAbortError(error)) throw error;
 		throw new LogsApiError(
 			'unreachable',
-			'The local log server is not reachable. Is `app-standards-server` running?'
+			'The local log server is not reachable. Is `vaelstan-server` running?'
 		);
 	}
 	if (!response.ok) throw await observabilityError(response);
@@ -472,7 +472,7 @@ export async function streamLogEvents(options: StreamLogOptions): Promise<void> 
 		if (isAbortError(error)) throw error;
 		throw new LogsApiError(
 			'unreachable',
-			'The local log server is not reachable. Is `app-standards-server` running?'
+			'The local log server is not reachable. Is `vaelstan-server` running?'
 		);
 	}
 	if (!response.ok) throw await observabilityError(response);

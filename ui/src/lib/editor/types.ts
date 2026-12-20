@@ -64,7 +64,7 @@ export interface EditorCallbacks {
 }
 
 /** localStorage key for the persisted editor-engine preference. */
-export const EDITOR_ENGINE_STORAGE_KEY = 'app-standards:sample-workspace:editor-engine:v1';
+export const EDITOR_ENGINE_STORAGE_KEY = 'vaelstan:sample-workspace:editor-engine:v1';
 
 function isEngineId(value: unknown): value is EditorEngineId {
 	return value === 'codemirror' || value === 'monaco' || value === 'textarea';

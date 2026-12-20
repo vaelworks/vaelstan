@@ -450,7 +450,7 @@
 		{:else if disabled}
 			<div class="space-y-1 py-2 text-sm text-muted-foreground">
 				<p>Log streaming is not enabled on this server.</p>
-				<p>Restart it with APP_STANDARDS_OBS_ENABLED=1 to enable the log tail.</p>
+				<p>Restart it with VAELSTAN_OBS_ENABLED=1 to enable the log tail.</p>
 			</div>
 		{:else if controller.entries.length === 0}
 			<p class="py-2 text-sm text-muted-foreground">

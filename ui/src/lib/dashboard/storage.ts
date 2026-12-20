@@ -1,7 +1,7 @@
 /**
  * Browser-local persistence for the dashboard.
  *
- * Dedicated key (`app-standards:dashboard:v1`), separate from workspace
+ * Dedicated key (`vaelstan:dashboard:v1`), separate from workspace
  * drafts, chat history and personal settings. Nothing is written until
  * the user saves an edit session; a failed write (quota, unavailable
  * storage) leaves the previously saved dashboard untouched and is
@@ -14,7 +14,7 @@ import { DASHBOARD_LIMITS } from './types.js';
 import type { DashboardConfig } from './types.js';
 
 /** The one localStorage key this surface owns. */
-export const DASHBOARD_STORAGE_KEY = 'app-standards:dashboard:v1';
+export const DASHBOARD_STORAGE_KEY = 'vaelstan:dashboard:v1';
 
 /** The storage surface persistence needs (real `localStorage` or a double). */
 export interface DashboardStorage {

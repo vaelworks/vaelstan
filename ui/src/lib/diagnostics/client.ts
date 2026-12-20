@@ -338,7 +338,7 @@ async function diagnosticsError(response: Response): Promise<DiagnosticsApiError
 	return new DiagnosticsApiError(
 		'http_error',
 		response.status === 404
-			? 'The local server was not found at this origin (status 404). Start `app-standards-server` and serve this build through it, or use the static preview build.'
+			? 'The local server was not found at this origin (status 404). Start `vaelstan-server` and serve this build through it, or use the static preview build.'
 			: `The local server responded with status ${response.status}.`
 	);
 }
@@ -385,7 +385,7 @@ export async function fetchTraces(
 	const body = await fetchJson(
 		`/api/observability/traces?limit=${limit}`,
 		fetchFn,
-		'The local diagnostics server is not reachable. Is `app-standards-server` running?'
+		'The local diagnostics server is not reachable. Is `vaelstan-server` running?'
 	);
 	const payload = parseTracesPayload(body);
 	if (payload === null) {
@@ -402,7 +402,7 @@ export async function fetchTraceDetail(
 	const body = await fetchJson(
 		`/api/observability/traces/${encodeURIComponent(traceId)}`,
 		fetchFn,
-		'The local diagnostics server is not reachable. Is `app-standards-server` running?'
+		'The local diagnostics server is not reachable. Is `vaelstan-server` running?'
 	);
 	const payload = parseTraceDetail(body);
 	if (payload === null) {
@@ -419,7 +419,7 @@ export async function fetchErrors(
 	const body = await fetchJson(
 		`/api/observability/errors?limit=${limit}`,
 		fetchFn,
-		'The local diagnostics server is not reachable. Is `app-standards-server` running?'
+		'The local diagnostics server is not reachable. Is `vaelstan-server` running?'
 	);
 	const payload = parseErrorsPayload(body);
 	if (payload === null) {

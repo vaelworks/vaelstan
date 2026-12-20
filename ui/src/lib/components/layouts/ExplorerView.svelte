@@ -291,7 +291,7 @@
 		<div class="flex min-h-0 flex-1 flex-col" data-vael-part="explorer-split">
 			<Resizable.PaneGroup
 				direction="horizontal"
-				autoSaveId="app-standards-explorer"
+				autoSaveId="vaelstan-explorer"
 				keyboardResizeBy={5}
 				class="min-h-0 flex-1"
 			>
