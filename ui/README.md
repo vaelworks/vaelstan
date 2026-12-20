@@ -231,8 +231,8 @@ every build instead of 404ing.
 - Appearance view (`/appearance`): the dedicated page for the whole-theme
   picker above (with a live preview for themes that ship scene art; art-free themes show no image block) and the independent editor palette picker (with its live
   sample). Density and motion stay in Personal settings. The selected tab/file states are
-  real: tabs key on `aria-selected` (primary text, weight 600, a 2px
-  accent rule; inactive labels are `--vael-text-secondary` at full
+  real: tabs key on `aria-selected` (primary text, weight 600, a single square-ended 2px
+  accent rule, never a shadow; inactive labels are `--vael-text-secondary` at full
   opacity), and the current file row carries a persistent 3px accent
   marker (space reserved on every row) on top of `aria-current`.
 - Component pages (`/components` searchable index plus `/components/forms`,
@@ -369,8 +369,8 @@ every build instead of 404ing.
 - Appearance view (`/appearance`): the dedicated page for the whole-theme
   picker above (with a live preview for themes that ship scene art; art-free themes show no image block) and the independent editor palette picker (with its live
   sample). Density and motion stay in Personal settings. The selected tab/file states are
-  real: tabs key on `aria-selected` (primary text, weight 600, a 2px
-  accent rule; inactive labels are `--vael-text-secondary` at full
+  real: tabs key on `aria-selected` (primary text, weight 600, a single square-ended 2px
+  accent rule, never a shadow; inactive labels are `--vael-text-secondary` at full
   opacity), and the current file row carries a persistent 3px accent
   marker (space reserved on every row) on top of `aria-current`.
 - Component pages (`/components` searchable index plus `/components/forms`,
@@ -624,14 +624,31 @@ labels shown in the UI (`⌘` on macOS):
 
 - **Command palette** — `Ctrl+Shift+P` / `Cmd+Shift+P`, or the header
   **Commands** button (which shows the chord as a hint and carries it
-  as `aria-keyshortcuts`). It searches grouped real routes, workspace
-  files (opening one keeps every file's draft), and actions such as
-  saving the current file or opening a diagnostics dock tab. Escape
-  closes only the palette layer and returns focus to whatever opened
-  it — including when it was opened over another dialog. Some
-  browsers reserve the chord before the page sees it (Firefox opens a
-  private window; DevTools owns it while DevTools has focus), which
-  is why the visible button always works.
+  as `aria-keyshortcuts`). It is the standard palette described in
+  the root `README.md` (§ Command palette standard): grouped real
+  routes (every primary destination, including Components: Lists &
+  dialogs, and the key forms — Forms findable as “notebook entry”,
+  Validation by the errors it shows), workspace files (opening one
+  keeps every file's draft), and actions such as saving the current
+  file, opening a diagnostics dock tab, the local **Profile** form
+  and **Personal settings** (this browser only — a local profile, not
+  an account), the read-only application-defaults preview, and
+  **Global settings**. The sign-in entry is labelled “Sign-in demo —
+  local fictional”. All 52 shared themes plus `System` are searchable
+  below the common commands (grouped by picker group, current theme
+  marked); choosing one commits **immediately** through the shell's
+  one theme-change path with no navigation and drafts/focus intact —
+  unlike the appearance picker, which stages a row until **Apply
+  theme** (and **Cancel** discards). Arrow keys move, `Enter` runs
+  only the highlighted command (typing only filters — no
+  auto-submit), and `Escape` closes only the palette layer and
+  returns focus to whatever opened it — including when it was opened
+  over another dialog; dismissing the profile/personal-settings
+  surfaces returns focus to the persistent account trigger, never to
+  the removed menu item or palette row. Some browsers reserve the
+  chord before the page sees it (Firefox opens a private window;
+  DevTools owns it while DevTools has focus), which is why the
+  visible button always works.
 - **Save** — `Ctrl+S` / `Cmd+S` — saves only the active surface:
   an explicitly opted-in form (`data-vael-save-form`, submitted via
   `requestSubmit()` so its own validation, focus, and status run —

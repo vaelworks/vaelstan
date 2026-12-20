@@ -36,6 +36,12 @@
 		editorPaletteEffective?: EditorPalette | null;
 		/** Why a chosen palette is overridden, or null when none is. */
 		editorPaletteForcedReason?: EditorPaletteOverrideReason | null;
+		/**
+		 * CSS selector for the element to focus on close instead of the (possibly removed)
+		 * element that opened the sheet — e.g. the persistent account
+		 * trigger when opened from a menu item or the command palette.
+		 */
+		closeFocusSelector?: string;
 	}
 
 	let {
@@ -46,12 +52,21 @@
 		editorPaletteValue = 'follow',
 		onEditorPaletteChange,
 		editorPaletteEffective = null,
-		editorPaletteForcedReason = null
+		editorPaletteForcedReason = null,
+		closeFocusSelector
 	}: Props = $props();
+
+	/** Return focus to `closeFocusSelector` on close when the caller named one. */
+	function handleCloseAutoFocus(event: Event): void {
+		if (!closeFocusSelector) return;
+		event.preventDefault();
+		document.querySelector<HTMLElement>(closeFocusSelector)?.focus();
+	}
 </script>
 
 <Sheet.Root bind:open>
 	<Sheet.Content
+		onCloseAutoFocus={handleCloseAutoFocus}
 		side="right"
 		data-vael-part="personal-settings"
 		class="w-[92vw] max-w-[400px] gap-0 p-0"

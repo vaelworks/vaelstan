@@ -14,9 +14,22 @@
 		open?: boolean;
 		/** Shared personal-settings state owned by the page. */
 		controller: PersonalSettingsController;
+		/**
+		 * CSS selector for the element to focus on close instead of the (possibly removed)
+		 * element that opened the dialog — e.g. the persistent account
+		 * trigger when opened from a menu item or the command palette.
+		 */
+		closeFocusSelector?: string;
 	}
 
-	let { open = $bindable(false), controller }: Props = $props();
+	let { open = $bindable(false), controller, closeFocusSelector }: Props = $props();
+
+	/** Return focus to `closeFocusSelector` on close when the caller named one. */
+	function handleCloseAutoFocus(event: Event): void {
+		if (!closeFocusSelector) return;
+		event.preventDefault();
+		document.querySelector<HTMLElement>(closeFocusSelector)?.focus();
+	}
 
 	// The name is edited as a draft and applied on Save, so Esc/dialog
 	// close discards a half-typed name. Portrait picks apply at once.
@@ -161,6 +174,7 @@
 
 <Dialog.Root bind:open>
 	<Dialog.Content
+		onCloseAutoFocus={handleCloseAutoFocus}
 		data-vael-part="profile-dialog"
 		data-vael-save-scope
 		class="flex max-h-[88dvh] w-full max-w-[calc(100%_-_2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg"

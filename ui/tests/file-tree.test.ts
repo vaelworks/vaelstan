@@ -5,6 +5,14 @@ import { SAMPLE_FILES } from '#lib/workspace/files.js';
 
 function noop(): void {}
 
+/** The folder row's glyph artwork (the `data-file-icon="folder"` wrapper's SVG). */
+function folderGlyph(row: HTMLElement): string {
+	const svg = row.querySelector('[data-file-icon="folder"] svg');
+	expect(svg, 'folder glyph').not.toBeNull();
+	expect(row.querySelector('[data-file-icon="folder"]')?.className).toContain('w-4');
+	return svg?.innerHTML ?? '';
+}
+
 afterEach(() => {
 	cleanup();
 	vi.restoreAllMocks();
@@ -25,6 +33,9 @@ describe('workspace file tree', () => {
 
 		const srcFolder = screen.getByRole('button', { name: 'src folder' });
 		expect(srcFolder.getAttribute('aria-expanded')).toBe('true');
+		// The folder glyph itself tracks expansion (open folder while
+		// expanded), alongside the chevron.
+		const openGlyph = folderGlyph(srcFolder);
 		// Visible file text is the basename; folders are separate rows.
 		const searchRow = screen.getByRole('button', { name: 'src/lib/search.ts' });
 		expect(searchRow.querySelector('.truncate')?.textContent).toBe('search.ts');
@@ -37,10 +48,16 @@ describe('workspace file tree', () => {
 
 		await fireEvent.click(srcFolder);
 		expect(srcFolder.getAttribute('aria-expanded')).toBe('false');
+		// Collapsing swaps the glyph to the closed folder (actual SVG
+		// artwork changes) while the row and chevron stay.
+		const closedGlyph = folderGlyph(srcFolder);
+		expect(closedGlyph).not.toBe(openGlyph);
 		expect(screen.queryByRole('button', { name: 'src/lib/search.ts' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'src/main.ts' })).toBeNull();
 
 		await fireEvent.click(srcFolder);
+		// Re-expanding restores the exact open-folder artwork.
+		expect(folderGlyph(srcFolder)).toBe(openGlyph);
 		expect(screen.getByRole('button', { name: 'src/lib/search.ts' })).toBeTruthy();
 	});
 
@@ -87,11 +104,15 @@ describe('workspace file tree', () => {
 		expect(document.activeElement).toBe(configFolder);
 
 		// ArrowLeft on the expanded folder collapses it; ArrowRight re-expands.
+		// The folder glyph follows: open -> closed -> the same open artwork.
+		const openGlyph = folderGlyph(configFolder);
 		await fireEvent.keyDown(configFolder, { key: 'ArrowLeft' });
 		expect(configFolder.getAttribute('aria-expanded')).toBe('false');
+		expect(folderGlyph(configFolder)).not.toBe(openGlyph);
 		expect(screen.queryByRole('button', { name: 'config/notes.json' })).toBeNull();
 		await fireEvent.keyDown(configFolder, { key: 'ArrowRight' });
 		expect(configFolder.getAttribute('aria-expanded')).toBe('true');
+		expect(folderGlyph(configFolder)).toBe(openGlyph);
 		expect(screen.getByRole('button', { name: 'config/notes.json' })).toBeTruthy();
 
 		// Home/End jump to the first/last visible rows.

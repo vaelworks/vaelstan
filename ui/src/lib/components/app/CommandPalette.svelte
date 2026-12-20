@@ -3,6 +3,7 @@
 	import type { WorkspaceController } from '#lib/workspace/controller.svelte.js';
 	import type { DiagnosticsDockTab } from '#lib/shell-context.js';
 	import { saveShortcutLabel } from '#lib/keyboard/shortcuts.js';
+	import { THEME_PICKER_SECTIONS, type ThemeOption } from '#lib/theme.js';
 	import { tick } from 'svelte';
 
 	interface PaletteRoute {
@@ -29,6 +30,20 @@
 		onOpenDiagnostics: (tab?: DiagnosticsDockTab) => void;
 		/** Open the app-wide global settings sheet. */
 		onOpenGlobalSettings: () => void;
+		/** Open the local profile form (display name and portrait). */
+		onOpenProfile?: () => void;
+		/** Open personal settings for the local profile. */
+		onOpenPersonalSettings?: () => void;
+		/** Open the read-only application defaults preview. */
+		onOpenApplicationDefaults?: () => void;
+		/** Current theme preference (`system` or a shared theme id). */
+		themeValue?: string;
+		/**
+		 * Apply a theme immediately through the shell's one theme-change
+		 * path. Unlike the staged appearance picker (select, then Apply),
+		 * choosing a theme here commits at once and never navigates.
+		 */
+		onThemeChange?: (value: string) => void;
 	}
 
 	let {
@@ -38,36 +53,114 @@
 		onOpenFile,
 		onSaveActiveFile,
 		onOpenDiagnostics,
-		onOpenGlobalSettings
+		onOpenGlobalSettings,
+		onOpenProfile,
+		onOpenPersonalSettings,
+		onOpenApplicationDefaults,
+		themeValue = 'system',
+		onThemeChange
 	}: Props = $props();
 
-	/** Every route the shell actually serves, grouped as in the header. */
+	/**
+	 * Every route the shell actually serves, grouped as in the header.
+	 * Keywords carry the meaningful aliases a person would type for the
+	 * page (what it edits or shows), not just its URL segments.
+	 */
 	const ROUTES: PaletteRoute[] = [
-		{ label: 'Editor', href: '/', keywords: ['workspace', 'files'] },
-		{ label: 'Logs', href: '/logs' },
-		{ label: 'Diagnostics', href: '/diagnostics', keywords: ['metrics', 'traces', 'errors'] },
-		{ label: 'Chat', href: '/chat' },
-		{ label: 'Dashboard', href: '/dashboard', keywords: ['widgets', 'yaml', 'home'] },
-		{ label: 'Components', href: '/components' },
-		{ label: 'Components: Forms', href: '/components/forms' },
-		{ label: 'Components: Inputs', href: '/components/inputs' },
-		{ label: 'Components: Validation', href: '/components/validation' },
-		{ label: 'Components: Feedback', href: '/components/feedback' },
-		{ label: 'Components: Navigation', href: '/components/navigation' },
-		{ label: 'Components: Charts', href: '/components/charts' },
-		{ label: 'Components: AI elements', href: '/components/ai', keywords: ['ai', 'file', 'tree'] },
-		{ label: 'Components: Calendar', href: '/components/calendar' },
+		{ label: 'Editor', href: '/', keywords: ['workspace', 'files', 'edit', 'documents'] },
+		{ label: 'Logs', href: '/logs', keywords: ['activity', 'log', 'output'] },
+		{
+			label: 'Diagnostics',
+			href: '/diagnostics',
+			keywords: ['metrics', 'traces', 'errors', 'health', 'observability']
+		},
+		{ label: 'Chat', href: '/chat', keywords: ['messages', 'conversation', 'assistant'] },
+		{ label: 'Dashboard', href: '/dashboard', keywords: ['widgets', 'yaml', 'home', 'start page'] },
+		{ label: 'Components', href: '/components', keywords: ['index', 'catalogue', 'controls'] },
+		{
+			label: 'Components: Forms',
+			href: '/components/forms',
+			keywords: ['notebook entry', 'new entry', 'create entry', 'edit entry', 'title', 'place']
+		},
+		{
+			label: 'Components: Lists & dialogs',
+			href: '/components/lists',
+			keywords: ['lists', 'dialogs', 'notebook index', 'entries', 'table', 'search entries']
+		},
+		{
+			label: 'Components: Inputs',
+			href: '/components/inputs',
+			keywords: ['input', 'fields', 'text', 'controls']
+		},
+		{
+			label: 'Components: Validation',
+			href: '/components/validation',
+			keywords: ['validation', 'invalid', 'required', 'email', 'error messages', 'form errors']
+		},
+		{
+			label: 'Components: Feedback',
+			href: '/components/feedback',
+			keywords: ['feedback', 'alerts', 'status', 'toasts']
+		},
+		{
+			label: 'Components: Navigation',
+			href: '/components/navigation',
+			keywords: ['navigation', 'menus', 'tabs', 'links']
+		},
+		{
+			label: 'Components: Charts',
+			href: '/components/charts',
+			keywords: ['charts', 'graphs', 'data visualisation']
+		},
+		{
+			label: 'Components: AI elements',
+			href: '/components/ai',
+			keywords: ['ai', 'file', 'tree', 'local demo', 'bundled files']
+		},
+		{
+			label: 'Components: Calendar',
+			href: '/components/calendar',
+			keywords: ['calendar', 'events', 'schedule', 'agenda']
+		},
 		{
 			label: 'Components: Data grid',
 			href: '/components/data-grid',
 			keywords: ['table', 'grid', 'records', 'virtual', 'scroll']
 		},
-		{ label: 'Layouts overview', href: '/layouts/overview' },
-		{ label: 'Layouts explorer', href: '/layouts/explorer' },
-		{ label: 'Layouts workbench', href: '/layouts/workbench' },
-		{ label: 'Appearance', href: '/appearance', keywords: ['theme', 'palette'] },
-		{ label: 'Sign-in demo', href: '/sign-in', keywords: ['local', 'demo', 'account'] }
+		{
+			label: 'Layouts overview',
+			href: '/layouts/overview',
+			keywords: ['layouts', 'overview', 'shell']
+		},
+		{
+			label: 'Layouts explorer',
+			href: '/layouts/explorer',
+			keywords: ['layouts', 'explorer', 'folders', 'files']
+		},
+		{
+			label: 'Layouts workbench',
+			href: '/layouts/workbench',
+			keywords: ['layouts', 'workbench', 'panels']
+		},
+		{ label: 'Appearance', href: '/appearance', keywords: ['theme', 'palette', 'editor palette'] },
+		{
+			label: 'Sign-in demo — local fictional',
+			href: '/sign-in',
+			keywords: ['local', 'demo', 'fictional', 'not a real sign-in', 'invented accounts']
+		}
 	];
+
+	/** Search terms for one theme/group row: label, id, group, mode, swatch names. */
+	function themeKeywords(option: ThemeOption): string[] {
+		return [
+			`theme ${option.label}`,
+			option.label,
+			option.value,
+			option.group ?? 'system',
+			option.mode ?? 'dark light system',
+			...option.swatches.map((swatch) => swatch.name)
+		];
+	}
 
 	const DOCK_TABS: { label: string; tab: DiagnosticsDockTab }[] = [
 		{ label: 'Open diagnostics dock — Logs', tab: 'logs' },
@@ -187,7 +280,87 @@
 				>
 					Open global settings
 				</Command.Item>
+				{#if onOpenProfile}
+					<Command.Item
+						value="action-edit-local-profile"
+						keywords={[
+							'profile',
+							'local profile',
+							'display name',
+							'name',
+							'portrait',
+							'avatar',
+							'this browser only'
+						]}
+						onSelect={() => runAfterClose(() => onOpenProfile?.())}
+					>
+						<span class="min-w-0 truncate">Edit local profile — name and portrait</span>
+						<span class="ml-auto shrink-0 text-xs text-muted-foreground">This browser only</span>
+					</Command.Item>
+				{/if}
+				{#if onOpenPersonalSettings}
+					<Command.Item
+						value="action-open-personal-settings"
+						keywords={[
+							'personal settings',
+							'settings',
+							'local profile',
+							'theme',
+							'editor palette',
+							'density',
+							'motion',
+							'this browser only'
+						]}
+						onSelect={() => runAfterClose(() => onOpenPersonalSettings?.())}
+					>
+						<span class="min-w-0 truncate">Open personal settings</span>
+						<span class="ml-auto shrink-0 text-xs text-muted-foreground">This browser only</span>
+					</Command.Item>
+				{/if}
+				{#if onOpenApplicationDefaults}
+					<Command.Item
+						value="action-application-defaults-preview"
+						keywords={[
+							'application defaults',
+							'defaults preview',
+							'read-only',
+							'local defaults',
+							'new profile defaults'
+						]}
+						onSelect={() => runAfterClose(() => onOpenApplicationDefaults?.())}
+					>
+						<span class="min-w-0 truncate">Preview application defaults — read-only</span>
+					</Command.Item>
+				{/if}
 			</Command.Group>
+
+			{#each THEME_PICKER_SECTIONS as section (section.id)}
+				<Command.Group heading={`Themes · ${section.label}`} value={`themes-${section.id}`}>
+					{#each section.options as option (option.value)}
+						{@const isCurrent = option.value === themeValue}
+						<Command.Item
+							value={`theme-${option.value}`}
+							keywords={themeKeywords(option)}
+							data-checked={isCurrent ? true : undefined}
+							aria-current={isCurrent ? 'true' : undefined}
+							onSelect={() => runAfterClose(() => onThemeChange?.(option.value))}
+						>
+							<span class="min-w-0 truncate">Theme: {option.label}</span>
+							{#if isCurrent}
+								<span class="ml-auto shrink-0 text-xs text-muted-foreground">Current</span>
+							{:else}
+								<span class="ml-auto shrink-0 text-xs text-muted-foreground">
+									{option.mode === null
+										? 'Dark / light'
+										: option.mode === 'dark'
+											? 'Dark'
+											: 'Light'}
+								</span>
+							{/if}
+						</Command.Item>
+					{/each}
+				</Command.Group>
+			{/each}
 		</Command.List>
 	</div>
 </Command.Dialog>

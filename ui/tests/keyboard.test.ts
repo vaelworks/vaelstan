@@ -11,6 +11,7 @@ import {
 	matchesSave,
 	saveShortcutLabel
 } from '#lib/keyboard/shortcuts.js';
+import { THEME_OPTIONS } from '#lib/theme.js';
 
 /**
  * Shell keyboard routing: palette chord, scoped save chord, IME/repeat
@@ -205,6 +206,146 @@ describe('shell keyboard routing', () => {
 		expect(heading).toBeTruthy();
 		expect(screen.queryByLabelText('Search commands')).toBeNull();
 	});
+
+	it('covers Lists, Forms, and Validation by meaningful aliases as real links', async () => {
+		render(AppShell, { props: { pathname: '/' } });
+		paletteChord(editor());
+		const input = await screen.findByLabelText('Search commands');
+
+		// Lists & dialogs is a real route (it was missing from the palette).
+		// Command rows expose the option role; the underlying anchor keeps href.
+		const lists = screen.getByRole('option', { name: /Components: Lists & dialogs/ });
+		expect(lists.getAttribute('href')).toBe('/components/lists');
+
+		// Forms is findable by what it edits, not only its URL segment.
+		await fireEvent.input(input, { target: { value: 'notebook entry' } });
+		const forms = await screen.findByRole('option', { name: /Components: Forms/ });
+		expect(forms.getAttribute('href')).toBe('/components/forms');
+		// Typing only filters: nothing navigated or submitted on its own.
+		expect(screen.getByLabelText('Search commands')).toBeTruthy();
+
+		// Validation is findable by the errors it shows.
+		await fireEvent.input(input, { target: { value: 'email' } });
+		const validation = await screen.findByRole('option', { name: /Components: Validation/ });
+		expect(validation.getAttribute('href')).toBe('/components/validation');
+
+		// The sign-in entry is labelled as the local fictional demo it is.
+		await fireEvent.input(input, { target: { value: 'sign-in' } });
+		const signIn = await screen.findByRole('option', { name: /Sign-in demo — local fictional/ });
+		expect(signIn.getAttribute('href')).toBe('/sign-in');
+	}, 20_000);
+
+	it('searches all shared themes plus System, marks the current one, and commits immediately without navigating', async () => {
+		render(AppShell, { props: { pathname: '/' } });
+		await fireEvent.input(editor(), { target: { value: 'theme draft kept\n' } });
+
+		paletteChord(editor());
+		const input = await screen.findByLabelText('Search commands');
+		// Every generated preference is present: System plus the 52 themes.
+		expect(THEME_OPTIONS).toHaveLength(53);
+		expect(screen.getAllByRole('option', { name: /^Theme:/ })).toHaveLength(53);
+		const systemRow = screen.getByRole('option', { name: /Theme: System/ });
+		expect(systemRow.textContent).toContain('Current');
+		expect(systemRow.getAttribute('aria-current')).toBe('true');
+
+		await fireEvent.input(input, { target: { value: 'Osaka Jade' } });
+		await fireEvent.click(await screen.findByRole('option', { name: /Theme: Osaka Jade/ }));
+
+		// Immediate commit through the shell path: attributes change, the
+		// palette closes, and there is no navigation or draft loss.
+		await waitFor(() =>
+			expect(document.documentElement.getAttribute('data-vael-theme')).toBe('osaka-jade')
+		);
+		expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+		await waitFor(() => expect(screen.queryByLabelText('Search commands')).toBeNull());
+		expect(editor().value).toBe('theme draft kept\n');
+		expect(editor().getAttribute('aria-label')).toBe('Editing README.md');
+	}, 20_000);
+
+	it('moves with arrow keys and runs only on Enter (no auto-submit while typing)', async () => {
+		render(AppShell, { props: { pathname: '/' } });
+		paletteChord(editor());
+		const input = await screen.findByLabelText('Search commands');
+
+		await fireEvent.input(input, { target: { value: 'diagnostics dock' } });
+		// Typing filtered the list but ran nothing.
+		expect(screen.queryByRole('heading', { name: /diagnostics/i })).toBeNull();
+		expect(screen.getByLabelText('Search commands')).toBeTruthy();
+
+		await waitFor(() =>
+			expect(
+				screen
+					.getAllByRole('option')
+					.some((option) => option.getAttribute('aria-selected') === 'true')
+			).toBe(true)
+		);
+		const selectedValue = () =>
+			screen
+				.getAllByRole('option')
+				.find((option) => option.getAttribute('aria-selected') === 'true')?.textContent ?? '';
+		const firstSelected = selectedValue();
+		expect(firstSelected).not.toBe('');
+		dispatchKey(input, { key: 'ArrowDown' });
+		await waitFor(() => expect(selectedValue()).not.toBe(firstSelected));
+		const secondSelected = selectedValue();
+		dispatchKey(input, { key: 'ArrowUp' });
+		await waitFor(() => expect(selectedValue()).toBe(firstSelected));
+		expect(secondSelected).not.toBe(firstSelected);
+		// Enter runs the highlighted command for real.
+		dispatchKey(input, { key: 'Enter' });
+		const heading = await screen.findByRole('heading', { name: /diagnostics/i }, { timeout: 5000 });
+		expect(heading).toBeTruthy();
+		await waitFor(() => expect(screen.queryByLabelText('Search commands')).toBeNull());
+	}, 20_000);
+
+	it('opens the local profile from the palette and returns focus to the account trigger on dismiss', async () => {
+		render(AppShell, { props: { pathname: '/' } });
+		const trigger = screen.getByRole('button', { name: /account menu/i });
+		paletteChord(editor());
+		const input = await screen.findByLabelText('Search commands');
+		await fireEvent.input(input, { target: { value: 'display name' } });
+		await fireEvent.click(
+			await screen.findByRole('option', { name: /Edit local profile — name and portrait/ })
+		);
+
+		const nameInput = (await screen.findByLabelText('Display name')) as HTMLInputElement;
+		await fireEvent.keyDown(nameInput, { key: 'Escape' });
+		await waitFor(() => expect(screen.queryByLabelText('Display name')).toBeNull());
+		// Focus lands on the persistent account trigger, never on the
+		// removed palette row or dropdown item that opened the dialog.
+		await waitFor(() => expect(document.activeElement).toBe(trigger), { timeout: 3000 });
+	}, 20_000);
+
+	it('opens personal settings from the palette and returns focus to the account trigger on dismiss', async () => {
+		render(AppShell, { props: { pathname: '/' } });
+		const trigger = screen.getByRole('button', { name: /account menu/i });
+		paletteChord(editor());
+		const input = await screen.findByLabelText('Search commands');
+		await fireEvent.input(input, { target: { value: 'personal settings' } });
+		await fireEvent.click(await screen.findByRole('option', { name: /Open personal settings/ }));
+
+		expect(await screen.findByRole('heading', { name: 'Personal settings' })).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: /Close/ }));
+		await waitFor(() =>
+			expect(screen.queryByRole('heading', { name: 'Personal settings' })).toBeNull()
+		);
+		await waitFor(() => expect(document.activeElement).toBe(trigger), { timeout: 3000 });
+	}, 20_000);
+
+	it('never opens the palette for a composing or repeated chord', async () => {
+		render(AppShell, { props: { pathname: '/' } });
+		const target = editor();
+
+		const composing = paletteChord(target, { isComposing: true });
+		expect(composing.defaultPrevented).toBe(false);
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(screen.queryByLabelText('Search commands')).toBeNull();
+
+		const repeated = paletteChord(target, { repeat: true });
+		expect(repeated.defaultPrevented).toBe(true);
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(screen.queryByLabelText('Search commands')).toBeNull();
+	}, 20_000);
 
 	it('saves the editor file once per chord press (Cmd equivalent, no repeat double-save)', async () => {
 		const setItem = vi.spyOn(Storage.prototype, 'setItem');

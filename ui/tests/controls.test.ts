@@ -184,6 +184,26 @@ describe('navigation demo', () => {
 			expect(screen.getByRole('tab', { name: 'Week' }).getAttribute('data-state')).toBe('active');
 		});
 	});
+
+	it('animated tabs draw no trigger rule, shadow, or selected fill (span only)', () => {
+		render(NavigationDemo);
+		// Both animated variants (sliding underline and sliding pill) opt
+		// out of the standard trigger indicator: the measured span in
+		// each bar is the only indicator either bar shows.
+		const animatedTabs = screen
+			.getAllByRole('tab')
+			.filter((tab) => tab.getAttribute('data-vael-tab-indicator') === 'none');
+		expect(animatedTabs.length).toBeGreaterThan(0);
+		for (const tab of animatedTabs) {
+			expect(tab.className).not.toContain('after:');
+			expect(tab.className).not.toContain('aria-selected:shadow-');
+			expect(tab.className).not.toContain('shadow-[inset_0_-2px_0');
+			// No selected fill either: the pill variant's fill is its span.
+			// (The line-variant reset's transparent background is not a fill.)
+			expect(tab.className).not.toContain('aria-selected:bg-background');
+			expect(tab.className).toContain('aria-selected:font-semibold');
+		}
+	});
 });
 
 describe('charts demo', () => {

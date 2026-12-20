@@ -258,7 +258,7 @@ describe('sample workspace page', () => {
 		expect(area.value).toBe('alpha   beta\n');
 	});
 
-	it('marks the selected tab and current file, with undimmed inactive labels', () => {
+	it('marks the selected tab and current file, with undimmed inactive labels', async () => {
 		renderShell();
 		const filesTab = screen.getByRole('tab', { name: 'Files' });
 		const searchTab = screen.getByRole('tab', { name: 'Search' });
@@ -272,11 +272,46 @@ describe('sample workspace page', () => {
 			expect(tab.className).not.toContain('text-foreground/60');
 			expect(tab.className).toContain('aria-selected:text-[var(--vael-text-primary)]');
 			expect(tab.className).toContain('aria-selected:font-semibold');
+			// Exactly one indicator: the square-ended ::after rule, never
+			// an inset shadow (its curved ends read as a second border)
+			// and never both at once.
+			expect(tab.className).not.toContain('shadow-[inset_0_-2px_0');
+			expect(tab.className).not.toContain('aria-selected:shadow-');
+			expect(tab.className).toContain('after:absolute');
+			expect(tab.className).toContain('after:opacity-0');
+			expect(tab.className).toContain('after:rounded-none');
+			expect(tab.className).toContain('after:bg-[var(--vael-accent-text)]');
 			expect(tab.className).toContain(
-				'aria-selected:shadow-[inset_0_-2px_0_var(--vael-accent-text)]'
+				'group-data-[orientation=horizontal]/tabs:aria-selected:rounded-b-none'
 			);
+			expect(tab.className).toContain('group-data-[orientation=horizontal]/tabs:after:inset-x-0');
+			expect(tab.className).toContain('group-data-[orientation=horizontal]/tabs:after:bottom-0');
+			expect(tab.className).toContain('group-data-[orientation=horizontal]/tabs:after:h-0.5');
+			expect(tab.className).toContain(
+				'group-data-[orientation=horizontal]/tabs:aria-selected:after:opacity-100'
+			);
+			// Regression for the invisible-rule bug: the orientation
+			// selectors must key on the attribute Bits actually renders
+			// (`data-orientation` on the tabs root) paired with `group/tabs`,
+			// never on `data-horizontal`/`data-vertical`, which Bits never emits
+			// (the ::after then computes opacity 0 / height 0 in a
+			// real browser even though the classes look right here).
+			const tabsRoot = tab.closest('[data-slot="tabs"]');
+			expect(tabsRoot?.getAttribute('data-orientation')).toBe('horizontal');
+			expect(tabsRoot?.className).toContain('group/tabs');
+			expect(tab.className).not.toContain('group-data-horizontal/tabs:');
+			expect(tab.className).not.toContain('group-data-vertical/tabs:');
+			expect(tab.className).toContain('forced-colors:after:bg-[Highlight]');
 			expect(tab.className).not.toContain('data-active:');
 		}
+
+		// Switching to Search moves aria-selected so the straight ::after
+		// rule transfers cleanly to the newly active trigger.
+		await fireEvent.click(searchTab);
+		expect(searchTab.getAttribute('aria-selected')).toBe('true');
+		expect(filesTab.getAttribute('aria-selected')).toBe('false');
+		await fireEvent.click(filesTab);
+		expect(filesTab.getAttribute('aria-selected')).toBe('true');
 
 		const current = screen.getByRole('button', { name: 'README.md' });
 		expect(current.getAttribute('aria-current')).toBe('true');

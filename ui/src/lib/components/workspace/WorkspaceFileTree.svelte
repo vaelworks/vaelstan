@@ -198,7 +198,11 @@
 							{:else}
 								<ChevronRight aria-hidden="true" class="size-4 shrink-0 text-muted-foreground" />
 							{/if}
-							<FileTypeIcon path={`${subfolder.path}/`} class="text-muted-foreground" />
+							<FileTypeIcon
+								path={`${subfolder.path}/`}
+								folderOpen={isExpanded}
+								class="text-muted-foreground"
+							/>
 							<span class="min-w-0 flex-1 truncate">{subfolder.name}</span>
 						</Button>
 					{/snippet}

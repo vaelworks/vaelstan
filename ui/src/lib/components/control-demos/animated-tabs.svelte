@@ -77,7 +77,9 @@
 				class={cn('relative', variant === 'pill' ? 'bg-muted' : 'bg-transparent')}
 			>
 				{#each items as item (item.value)}
-					<Tabs.Trigger value={item.value} class="relative z-10">
+					<!-- indicator="none": the measured span below is the only
+					     indicator (sliding underline, or sliding pill). -->
+					<Tabs.Trigger value={item.value} indicator="none" class="relative z-10">
 						{item.label}
 					</Tabs.Trigger>
 				{/each}

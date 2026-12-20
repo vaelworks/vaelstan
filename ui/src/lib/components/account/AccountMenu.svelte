@@ -23,6 +23,17 @@
 		editorPaletteEffective?: import('#lib/editor/theme.js').EditorPalette | null;
 		/** Why a chosen palette is overridden, or null when none is. */
 		editorPaletteForcedReason?: import('#lib/editor/theme.js').EditorPaletteOverrideReason | null;
+		/**
+		 * Whether the profile dialog is open. Bindable so the command
+		 * palette can open the same form directly; closing always
+		 * returns focus to the persistent account trigger below, never
+		 * to the (removed) dropdown item or palette row that opened it.
+		 */
+		profileOpen?: boolean;
+		/** Whether personal settings are open. Bindable for the command palette. */
+		personalSettingsOpen?: boolean;
+		/** Whether the application defaults preview is open. Bindable for the palette. */
+		defaultsOpen?: boolean;
 	}
 
 	let {
@@ -32,12 +43,18 @@
 		editorPaletteValue = 'follow',
 		onEditorPaletteChange,
 		editorPaletteEffective = null,
-		editorPaletteForcedReason = null
+		editorPaletteForcedReason = null,
+		profileOpen = $bindable(false),
+		personalSettingsOpen = $bindable(false),
+		defaultsOpen = $bindable(false)
 	}: Props = $props();
 
-	let profileOpen = $state(false);
-	let settingsOpen = $state(false);
-	let defaultsOpen = $state(false);
+	// Dismissing any account surface returns focus to this trigger,
+	// which stays mounted in every state, via each surface's
+	// `closeFocusSelector` (its onCloseAutoFocus). The dropdown item or
+	// palette row that opened the surface is removed by then, so it can
+	// never receive focus (that would strand keyboard users on <body>).
+	const ACCOUNT_TRIGGER_SELECTOR = '[data-vael-part="account-trigger"]';
 </script>
 
 <DropdownMenu.Root>
@@ -74,7 +91,7 @@
 				<span>Profile</span>
 				<span class="ml-auto text-xs text-muted-foreground">Name and portrait</span>
 			</DropdownMenu.Item>
-			<DropdownMenu.Item class="min-h-11 px-2.5" onSelect={() => (settingsOpen = true)}>
+			<DropdownMenu.Item class="min-h-11 px-2.5" onSelect={() => (personalSettingsOpen = true)}>
 				<Settings aria-hidden="true" />
 				<span>Personal settings</span>
 				<span class="ml-auto text-xs text-muted-foreground">
@@ -93,9 +110,9 @@
 	</DropdownMenu.Content>
 </DropdownMenu.Root>
 
-<ProfileDialog bind:open={profileOpen} {controller} />
+<ProfileDialog bind:open={profileOpen} {controller} closeFocusSelector={ACCOUNT_TRIGGER_SELECTOR} />
 <PersonalSettingsSheet
-	bind:open={settingsOpen}
+	bind:open={personalSettingsOpen}
 	{controller}
 	{themeValue}
 	{onThemeChange}
@@ -103,5 +120,11 @@
 	{onEditorPaletteChange}
 	{editorPaletteEffective}
 	{editorPaletteForcedReason}
+	closeFocusSelector={ACCOUNT_TRIGGER_SELECTOR}
 />
-<ApplicationDefaultsDialog bind:open={defaultsOpen} {controller} {themeValue} />
+<ApplicationDefaultsDialog
+	bind:open={defaultsOpen}
+	{controller}
+	{themeValue}
+	closeFocusSelector={ACCOUNT_TRIGGER_SELECTOR}
+/>

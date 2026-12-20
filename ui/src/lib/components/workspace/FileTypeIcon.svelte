@@ -11,6 +11,7 @@
 		FileSpreadsheet,
 		FileText,
 		Folder,
+		FolderOpen,
 		PaintbrushVertical,
 		type LucideProps
 	} from '@lucide/svelte';
@@ -45,18 +46,24 @@
 	interface Props {
 		/** Workspace-relative path whose type selects the glyph. */
 		path: string;
+		/**
+		 * Folder glyph state: when true a folder row shows the open
+		 * folder glyph instead of the closed one. Folder kind only —
+		 * every other kind ignores it. Defaults closed.
+		 */
+		folderOpen?: boolean;
 		/** Colour classes (for example a muted or selected-foreground token). */
 		class?: string;
 	}
 
-	let { path, class: className }: Props = $props();
+	let { path, folderOpen = false, class: className }: Props = $props();
 
 	// `kind` keeps the long-standing `data-file-icon` classification;
 	// `bundled` only swaps the artwork for the types that ship a
 	// same-origin language icon (see `bundledFileIconId`).
 	const kind = $derived(fileTypeIcon(path));
 	const bundled = $derived(bundledFileIconId(path));
-	const Icon = $derived(ICON_BY_KIND[kind]);
+	const Icon = $derived(kind === 'folder' && folderOpen ? FolderOpen : ICON_BY_KIND[kind]);
 </script>
 
 <!--

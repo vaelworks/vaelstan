@@ -12,9 +12,27 @@
 		controller: PersonalSettingsController;
 		/** Current personal theme preference, shown for comparison only. */
 		themeValue?: string;
+		/**
+		 * CSS selector for the element to focus on close instead of the (possibly removed)
+		 * element that opened the dialog — e.g. the persistent account
+		 * trigger when opened from a menu item or the command palette.
+		 */
+		closeFocusSelector?: string;
 	}
 
-	let { open = $bindable(false), controller, themeValue = 'system' }: Props = $props();
+	let {
+		open = $bindable(false),
+		controller,
+		themeValue = 'system',
+		closeFocusSelector
+	}: Props = $props();
+
+	/** Return focus to `closeFocusSelector` on close when the caller named one. */
+	function handleCloseAutoFocus(event: Event): void {
+		if (!closeFocusSelector) return;
+		event.preventDefault();
+		document.querySelector<HTMLElement>(closeFocusSelector)?.focus();
+	}
 
 	const rows = $derived([
 		{
@@ -47,6 +65,7 @@
 
 <Dialog.Root bind:open>
 	<Dialog.Content
+		onCloseAutoFocus={handleCloseAutoFocus}
 		data-vael-part="application-defaults-dialog"
 		class="flex max-h-[88dvh] w-full max-w-[calc(100%_-_2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-md"
 	>

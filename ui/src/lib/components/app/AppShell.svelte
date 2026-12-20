@@ -220,6 +220,11 @@
 		}
 		wasGlobalSettingsOpen = open;
 	});
+	/** Account surfaces the command palette opens directly (same dialogs/sheets). */
+	let accountProfileOpen = $state(false);
+	let accountPersonalSettingsOpen = $state(false);
+	let accountDefaultsOpen = $state(false);
+
 	/** Command palette (Ctrl/Cmd+Shift+P or the header button). */
 	let commandPaletteOpen = $state(false);
 	let commandPaletteOpener: HTMLElement | null = $state(null);
@@ -1001,6 +1006,9 @@
 						onEditorPaletteChange={handleEditorPaletteChange}
 						editorPaletteEffective={editorPaletteForEditor}
 						editorPaletteForcedReason={effectiveEditorPalette.forcedReason}
+						bind:profileOpen={accountProfileOpen}
+						bind:personalSettingsOpen={accountPersonalSettingsOpen}
+						bind:defaultsOpen={accountDefaultsOpen}
 					/>
 				</div>
 			</div>
@@ -1016,6 +1024,11 @@
 			onSaveActiveFile={() => workspace.saveActive()}
 			onOpenDiagnostics={(tab) => openDiagnosticsDock(tab)}
 			onOpenGlobalSettings={() => openGlobalSettings('command-palette-trigger')}
+			onOpenProfile={() => (accountProfileOpen = true)}
+			onOpenPersonalSettings={() => (accountPersonalSettingsOpen = true)}
+			onOpenApplicationDefaults={() => (accountDefaultsOpen = true)}
+			{themeValue}
+			onThemeChange={handleThemeChange}
 		/>
 
 		{#if diagnosticsDockComponent !== null}

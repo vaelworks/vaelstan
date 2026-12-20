@@ -110,7 +110,6 @@ html[data-vael-theme='halloween']
 	[data-slot='tabs-trigger'][data-state='active'] {
 	color: var(--vael-accent-text);
 	background: var(--vael-accent-tint);
-	box-shadow: inset 0 -2px 0 var(--vael-accent-solid);
 }
 html[data-vael-theme='halloween'] [data-vael-current-marker='true'] {
 	clip-path: polygon(50% 0, 100% 34%, 100% 100%, 0 100%, 0 34%);
